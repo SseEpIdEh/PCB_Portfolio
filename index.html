@@ -3,1936 +3,1178 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Sepideh Mohammadi — PCB Portfolio</title>
+<title>Sepideh Mohammadi · PCB and hardware portfolio</title>
+<meta name="description" content="PCB design, signal and power integrity, and embedded hardware by Sepideh Mohammadi, PhD student at CU Boulder. Four boards designed, assembled and measured on the bench."/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Sepideh Mohammadi · PCB and hardware portfolio"/>
+<meta property="og:description" content="Boards designed in Altium and KiCad, hand-assembled, and proven with oscilloscope measurements."/>
+<meta property="og:image" content="https://sseepideh.github.io/PCB_Portfolio/images/b4-assembled.jpg"/>
+<meta property="og:url" content="https://sseepideh.github.io/PCB_Portfolio/"/>
+<meta name="theme-color" content="#0f6b4a"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b4a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23e9c46a' stroke-width='4'/%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
 <style>
-/* =========================================================
-   DESIGN TOKENS — BRIGHT THEME
-   ========================================================= */
+/* Layout idea: one calm column, boards first. Soldermask green on cool paper,
+   copper for the comparison series, datasheet-style figures and tables. */
 :root {
-  /* Backgrounds */
-  --bg:       #f4f7ff;
-  --bg2:      #eaeffe;
-  --bg3:      #dde6fc;
-  --card:     #ffffff;
+  --bg:        #f5f7f4;
+  --surface:   #ffffff;
+  --sunken:    #ecf0ec;
+  --ink:       #14201a;
+  --muted:     #55645c;
+  --line:      #d9e0da;
+  --accent:    #0f6b4a;   /* soldermask green */
+  --accent-2:  #0a4f37;
+  --accent-bg: #e3f1ea;
+  --copper:    #b8621b;   /* comparison series, warnings */
+  --copper-bg: #f7ebdf;
+  --on-accent: #ffffff;
 
-  /* Borders */
-  --border:   #d8e2f5;
-  --border2:  #b8ccf0;
+  --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-body:    'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* Accent palette */
-  --blue:     #1565d8;
-  --blue2:    #0e4faa;
-  --orange:   #e8520a;
-  --green:    #00965c;
-  --purple:   #6b44e0;
-  --rose:     #d6336c;
-
-  /* Type */
-  --text:     #0d1a2e;
-  --muted:    #46607a;
-  --dim:      #7a9ab8;
-
-  /* Fonts */
-  --font-head: 'Outfit', sans-serif;
-  --font-body: 'Source Sans 3', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-
-  /* Shadows */
-  --shadow-sm: 0 1px 4px rgba(21,101,216,0.08), 0 1px 2px rgba(0,0,0,0.04);
-  --shadow:    0 4px 16px rgba(21,101,216,0.10), 0 1px 4px rgba(0,0,0,0.06);
-  --shadow-lg: 0 12px 40px rgba(21,101,216,0.14), 0 2px 8px rgba(0,0,0,0.07);
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(20,32,26,.05), 0 8px 24px rgba(20,32,26,.06);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #0d1411;
+    --surface:   #141d19;
+    --sunken:    #101814;
+    --ink:       #e6eee9;
+    --muted:     #9bada3;
+    --line:      #26332c;
+    --accent:    #4fc795;
+    --accent-2:  #7cdcb2;
+    --accent-bg: #153326;
+    --copper:    #e3a262;
+    --copper-bg: #33261a;
+    --on-accent: #08130e;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:        #0d1411;
+  --surface:   #141d19;
+  --sunken:    #101814;
+  --ink:       #e6eee9;
+  --muted:     #9bada3;
+  --line:      #26332c;
+  --accent:    #4fc795;
+  --accent-2:  #7cdcb2;
+  --accent-bg: #153326;
+  --copper:    #e3a262;
+  --copper-bg: #33261a;
+  --on-accent: #08130e;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  color-scheme: dark;
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body {
+  margin: 0;
   background: var(--bg);
-  color: var(--text);
+  color: var(--ink);
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.7;
-  overflow-x: hidden;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent-2); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; color: var(--ink); text-decoration: none; }
+.via { width: 14px; height: 14px; border-radius: 50%; border: 4px solid var(--accent); flex: none; }
+.nav { display: flex; align-items: center; gap: 4px; }
+.nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; padding: 8px 11px; border-radius: 7px; }
+.nav a:hover, .nav a[aria-current="true"] { color: var(--ink); background: var(--sunken); }
+.header-tools { display: flex; align-items: center; gap: 6px; }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); cursor: pointer; font: inherit;
+}
+.icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+.menu-btn { display: none; }
+@media (max-width: 860px) {
+  .menu-btn { display: inline-flex; }
+  .nav {
+    display: none; position: absolute; left: 0; right: 0; top: 64px;
+    flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 14px;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .nav.open { display: flex; }
+  .nav a { padding: 12px 10px; font-size: 1rem; }
 }
 
-/* Dot-grid background */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: radial-gradient(circle, rgba(21,101,216,0.12) 1px, transparent 1px);
-  background-size: 28px 28px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* =========================================================
-   NAV
-   ========================================================= */
-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  background: rgba(244,247,255,0.90);
-  backdrop-filter: blur(18px);
-  border-bottom: 1.5px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 2.5rem;
-  height: 64px;
-  box-shadow: 0 2px 12px rgba(21,101,216,0.07);
-}
-.nav-logo {
-  font-family: var(--font-head);
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--blue);
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.nav-logo-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--orange);
-  display: inline-block;
-}
-.nav-links { display: flex; gap: 1.8rem; list-style: none; }
-.nav-links a {
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition: color 0.2s;
-}
-.nav-links a:hover { color: var(--blue); }
-
-/* =========================================================
-   SECTIONS
-   ========================================================= */
-section { position: relative; z-index: 1; }
-
-.container {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
-
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--blue);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  margin-bottom: 0.6rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.section-label::before {
-  content: '';
-  width: 20px; height: 2px;
-  background: var(--blue);
-  border-radius: 1px;
-  display: inline-block;
-}
-
-h2.section-title {
-  font-family: var(--font-head);
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  font-weight: 800;
-  line-height: 1.1;
-  margin-bottom: 1rem;
-  color: var(--text);
-}
-
-/* =========================================================
-   HERO
-   ========================================================= */
-#hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  padding: 100px 0 80px;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Colorful gradient orbs */
-#hero::after {
-  content: '';
-  position: absolute;
-  width: 500px; height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(21,101,216,0.10) 0%, transparent 70%);
-  top: 50%; right: -80px;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-#hero::before {
-  content: '';
-  position: absolute;
-  width: 350px; height: 350px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(232,82,10,0.07) 0%, transparent 70%);
-  bottom: 80px; left: -60px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.hero-inner {
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 4rem;
-  align-items: center;
-  position: relative;
-  z-index: 1;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: rgba(21,101,216,0.08);
-  border: 1.5px solid rgba(21,101,216,0.18);
-  border-radius: 100px;
-  padding: 0.35rem 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--blue);
-  margin-bottom: 1.5rem;
-  letter-spacing: 0.07em;
-}
-.hero-badge::before {
-  content: '';
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--green);
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  0%,100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.85); }
-}
-
-.hero-name {
-  font-family: var(--font-head);
-  font-size: clamp(2.8rem, 5.5vw, 4.5rem);
-  font-weight: 900;
-  line-height: 1.0;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.5rem;
-  color: var(--text);
-}
-.hero-name span { color: var(--blue); }
-
-.hero-title {
-  font-family: var(--font-head);
-  font-size: clamp(1rem, 1.8vw, 1.25rem);
-  font-weight: 600;
-  color: var(--orange);
-  margin-bottom: 1.5rem;
-}
-
-.hero-desc {
-  color: var(--muted);
-  font-size: 1.05rem;
-  max-width: 520px;
-  margin-bottom: 2rem;
-  line-height: 1.85;
-}
-
-.hero-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 2.5rem;
-}
-.chip {
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  border-radius: 6px;
-  padding: 0.3rem 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--muted);
-  letter-spacing: 0.03em;
-  box-shadow: var(--shadow-sm);
-}
-
-.hero-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+/* ---------- Buttons ---------- */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.65rem 1.4rem;
-  border-radius: 8px;
-  font-weight: 700;
-  font-family: var(--font-head);
-  font-size: 0.875rem;
-  text-decoration: none;
-  transition: all 0.18s;
-  letter-spacing: 0.02em;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border-radius: 8px; border: 1px solid transparent;
+  font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; line-height: 1.2;
+  text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s, color .15s;
 }
-.btn-primary {
-  background: var(--blue);
-  color: #fff;
-  box-shadow: 0 4px 14px rgba(21,101,216,0.30);
-}
-.btn-primary:hover { background: var(--blue2); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(21,101,216,0.38); }
-.btn-orange {
-  background: var(--orange);
-  color: #fff;
-  box-shadow: 0 4px 14px rgba(232,82,10,0.25);
-}
-.btn-orange:hover { background: #c44408; transform: translateY(-2px); }
-.btn-ghost {
-  background: var(--card);
-  color: var(--text);
-  border: 1.5px solid var(--border2);
-  box-shadow: var(--shadow-sm);
-}
-.btn-ghost:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-2); color: var(--on-accent); }
+.btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
-/* Profile card */
-.hero-profile { position: relative; }
-.profile-card {
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  border-radius: 20px;
-  padding: 2rem;
-  text-align: center;
-  box-shadow: var(--shadow-lg);
-  position: relative;
-  overflow: hidden;
+/* ---------- Hero ---------- */
+.hero { padding: 72px 0 40px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: center; }
+.eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 18px;
 }
-.profile-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--blue), var(--purple), var(--orange));
-}
-.profile-avatar {
-  width: 110px; height: 110px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--blue), var(--purple));
-  margin: 0.5rem auto 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-head);
-  font-size: 2.2rem;
-  font-weight: 900;
-  color: white;
-  border: 3px solid rgba(21,101,216,0.15);
-  box-shadow: 0 6px 24px rgba(21,101,216,0.20);
-}
-.profile-name {
-  font-family: var(--font-head);
-  font-weight: 800;
-  font-size: 1.1rem;
-  margin-bottom: 0.2rem;
-  color: var(--text);
-}
-.profile-role {
-  font-size: 0.78rem;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  margin-bottom: 1.25rem;
-}
-.profile-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.6rem;
-}
-.stat-box {
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  padding: 0.75rem;
-  text-align: center;
-}
-.stat-num {
-  font-family: var(--font-head);
-  font-size: 1.6rem;
-  font-weight: 900;
-  color: var(--blue);
-  display: block;
-  line-height: 1;
-}
-.stat-label {
-  font-size: 0.68rem;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin-top: 0.2rem;
-}
+.eyebrow::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 3px solid var(--accent); flex: none; }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 4.3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; }
+.hero-role { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--accent); margin-top: 14px; }
+.hero-lead { font-size: 1.12rem; color: var(--muted); max-width: 34em; margin: 18px 0 28px; }
+.figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.figure img { width: 100%; background: #fff; }
+.figure figcaption { padding: 10px 14px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); border-top: 1px solid var(--line); line-height: 1.45; }
+.hero .figure img { aspect-ratio: 1 / 1; object-fit: cover; }
 
-/* =========================================================
-   ABOUT
-   ========================================================= */
-#about {
-  padding: 100px 0;
-  border-top: 1.5px solid var(--border);
-  background: var(--card);
-}
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5rem;
-  align-items: start;
-}
-.about-text p {
-  color: var(--muted);
-  margin-bottom: 1.2rem;
-  line-height: 1.9;
-}
-.about-text p strong { color: var(--text); }
-.tools-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-.tool-row {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-.tool-name {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text);
-  width: 150px;
-  flex-shrink: 0;
-}
-.tool-bar {
-  flex: 1;
-  height: 5px;
-  background: var(--bg3);
-  border-radius: 3px;
-  overflow: hidden;
-}
-.tool-fill {
-  height: 100%;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--blue), var(--purple));
-}
-.tool-level {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--blue);
-  font-weight: 600;
-  width: 35px;
-  text-align: right;
-}
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 56px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.fact { padding: 22px 24px; border-left: 1px solid var(--line); }
+.fact:first-child { border-left: 0; }
+.fact b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 2rem; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.fact span { display: block; margin-top: 8px; font-size: 0.88rem; color: var(--muted); line-height: 1.4; }
 
-/* =========================================================
-   PROJECTS
-   ========================================================= */
-#projects {
-  padding: 100px 0;
-  border-top: 1.5px solid var(--border);
-}
+/* ---------- Sections ---------- */
+section { padding: 72px 0; }
+.section-head { max-width: 46em; margin-bottom: 40px; }
+.section-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; }
+.section-head p { color: var(--muted); margin-top: 14px; font-size: 1.05rem; }
+.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 
-.projects-header { margin-bottom: 3rem; }
+/* ---------- Case studies ---------- */
+.cases { display: grid; gap: 28px; }
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+.alt .case { background: var(--bg); box-shadow: none; }
+.case-top { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 36px; padding: 32px; align-items: start; }
+.case:nth-child(even) .case-top { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+.case:nth-child(even) .case-media { order: 2; }
+.case-media .figure { box-shadow: none; }
+#hv-driver .case-top { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+#hv-driver .case-media { order: 0; }
+.kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+.pill.wip { background: var(--copper-bg); color: var(--copper); }
+.pill.wip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--copper); }
+.case h3 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 800; letter-spacing: -0.015em; }
+.case-sum { color: var(--muted); margin-top: 12px; max-width: 40em; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 0; margin: 22px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.metrics div { padding: 14px 16px 14px 0; }
+.metrics dt { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.metrics dd { margin: 5px 0 0; font-size: 0.82rem; color: var(--muted); line-height: 1.35; }
+.case .btn-row { margin-top: 22px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.tags li { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); padding: 3px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
 
-/* Filter tabs */
-.filter-tabs {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-top: 1.5rem;
-}
-.tab-btn {
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  color: var(--muted);
-  border-radius: 8px;
-  padding: 0.4rem 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  cursor: pointer;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  transition: all 0.18s;
-  box-shadow: var(--shadow-sm);
-}
-.tab-btn:hover, .tab-btn.active {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #fff;
-  box-shadow: 0 4px 14px rgba(21,101,216,0.25);
-}
+/* comparison bars */
+.cmp { margin-top: 22px; }
+.cmp-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
+.cmp-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.sw-a { background: var(--accent); }
+.sw-b { background: var(--copper); }
+.cmp-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 8px 0; border-top: 1px dashed var(--line); }
+.cmp-row:first-of-type { border-top: 0; }
+.cmp-label { font-size: 0.86rem; font-weight: 500; line-height: 1.3; }
+.cmp-bars { display: grid; gap: 4px; }
+.bar { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.76rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar::before { content: ""; height: 10px; width: calc(var(--w) * 0.72); min-width: 3px; border-radius: 2px; background: var(--accent); flex: none; }
+.bar.b::before { background: var(--copper); }
+.cmp-note { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+@media (max-width: 520px) { .cmp-row { grid-template-columns: 1fr; } }
 
-/* Project cards */
-.projects-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+/* details */
+details.more { border-top: 1px solid var(--line); }
+details.more > summary {
+  list-style: none; cursor: pointer; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-weight: 600; font-size: 0.95rem; color: var(--ink); background: var(--sunken);
 }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::after { content: "+"; font-family: var(--font-mono); font-size: 1.2rem; color: var(--accent); line-height: 1; }
+details.more[open] > summary::after { content: "−"; }
+details.more > summary:hover { color: var(--accent); }
+.more-body { padding: 28px 32px 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.two > *, .step > * { min-width: 0; }
+.more-body h4 { font-size: 1.02rem; font-weight: 700; margin-bottom: 10px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.gallery .figure { box-shadow: none; }
+.gallery .figure img { aspect-ratio: 4 / 3; object-fit: contain; background: var(--sunken); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+.ticks li { position: relative; padding-left: 20px; margin-bottom: 7px; font-size: 0.94rem; color: var(--muted); }
+.ticks li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; border: 2px solid var(--accent); }
+.ticks.warn li::before { border-color: var(--copper); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table.data { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 420px; }
+table.data th { text-align: left; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 10px 14px; background: var(--sunken); border-bottom: 1px solid var(--line); }
+table.data td { padding: 9px 14px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.v { font-family: var(--font-mono); font-size: 0.86rem; }
 
-.project-card {
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  transition: box-shadow 0.25s, transform 0.25s;
-}
-.project-card:hover {
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-2px);
-}
+/* line chart */
+.chart { border: 1px solid var(--line); border-radius: 8px; padding: 14px 14px 8px; background: var(--surface); overflow-x: auto; }
+.chart svg { width: 100%; min-width: 470px; height: auto; display: block; }
+.two.wide-first { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .two.wide-first { grid-template-columns: minmax(0, 1fr); } }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .axis { fill: var(--muted); font-family: var(--font-mono); font-size: 13px; }
+.chart .s1 { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart .s2 { fill: none; stroke: var(--copper); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart .l1 { fill: var(--accent); font-family: var(--font-body); font-size: 13.5px; font-weight: 600; }
+.chart .l2 { fill: var(--copper); font-family: var(--font-body); font-size: 13.5px; font-weight: 600; }
+.chart .d1 { fill: var(--accent); } .chart .d2 { fill: var(--copper); }
+.chart-cap { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
 
-/* Color accent bars */
-.project-card.board { border-left: 5px solid var(--blue); }
-.project-card.lab   { border-left: 5px solid var(--orange); }
-.project-card.sbb   { border-left: 5px solid var(--green); }
+/* block lanes (HV driver architecture) */
+.lanes { display: grid; gap: 10px; }
+.lane { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.lane-name { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 12px; }
+.blocks { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.block { flex: 1 1 150px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); position: relative; }
+.block b { display: block; font-size: 0.88rem; font-weight: 600; line-height: 1.25; }
+.block span { display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+.lane.power .block { border-color: var(--accent); background: var(--accent-bg); flex: 1 1 30%; }
+.lane.power .block:not(:last-child)::after { content: "→"; position: absolute; right: -9px; top: 50%; transform: translateY(-50%); font-size: 0.9rem; color: var(--accent); background: var(--bg); line-height: 1; z-index: 1; }
+@media (max-width: 640px) { .lane { grid-template-columns: 1fr; gap: 4px; } .lane-name { padding-top: 6px; } .lane.power .block::after { display: none; } }
 
-.card-body {
-  padding: 2rem 2rem 1.75rem;
-  display: flex;
-  flex-direction: column;
-}
+/* ---------- Lab grid ---------- */
+.labs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.lab { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; }
+.lab-main { padding: 24px 24px 20px; flex: 1; }
+.lab h3 { font-size: 1.18rem; font-weight: 700; }
+.lab p.sum { color: var(--muted); font-size: 0.94rem; margin-top: 10px; }
+.lab .metrics dt { font-size: 1.15rem; }
+.lab .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lab .cmp-row { grid-template-columns: 118px minmax(0, 1fr); }
+.lab .btn-row { margin-top: 18px; }
+.lab .btn { padding: 8px 14px; font-size: 0.88rem; }
+.lab details.more > summary { padding: 13px 24px; font-size: 0.9rem; border-radius: 0 0 12px 12px; }
+.lab details.more[open] > summary { border-radius: 0; }
+.lab .more-body { padding: 20px 24px 24px; gap: 20px; }
+.step { display: grid; gap: 10px; }
+.step h4 { margin: 0; }
+.step p { font-size: 0.92rem; color: var(--muted); }
 
-.card-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
-}
-.card-num {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--dim);
-  letter-spacing: 0.1em;
-  font-weight: 600;
-}
-.card-type {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.2rem 0.55rem;
-  border-radius: 5px;
-  font-weight: 600;
-}
-.card-type.board { background: rgba(21,101,216,0.10); color: var(--blue); }
-.card-type.lab   { background: rgba(232,82,10,0.10);  color: var(--orange); }
-.card-type.sbb   { background: rgba(0,150,92,0.10);   color: var(--green); }
+/* ---------- Skills ---------- */
+.skill-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 1040px) { .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .skill-grid { grid-template-columns: 1fr; } }
+.skill { border: 1px solid var(--line); border-radius: 12px; padding: 22px; background: var(--surface); }
+.skill h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; }
+.skill li { font-size: 0.93rem; padding: 7px 0; border-top: 1px solid var(--line); }
+.skill li:first-child { border-top: 0; padding-top: 0; }
+.skill li small { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 1px; }
+.sub-head { margin: 56px 0 18px; }
+.sub-head h3 { font-size: 1.3rem; font-weight: 700; }
+.sub-head p { color: var(--muted); font-size: 0.95rem; margin-top: 6px; max-width: 44em; }
+.pips { position: relative; display: inline-block; width: 84px; height: 8px; border-radius: 4px; background: var(--line); vertical-align: middle; margin-right: 10px; overflow: hidden; }
+.pips::before, .pips::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; }
+.pips::before { width: calc(var(--a) * 20%); background: var(--accent); }
+.pips::after { width: calc(var(--b) * 20%); background: color-mix(in srgb, var(--accent) 38%, var(--surface)); border-right: 2px solid var(--surface); }
+.outcomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 40px; }
+.outcomes li { padding: 16px 0; border-top: 1px solid var(--line); }
+.outcomes b { display: block; font-family: var(--font-display); font-size: 1rem; }
+.outcomes span { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
 
-.card-title {
-  font-family: var(--font-head);
-  font-size: 1.4rem;
-  font-weight: 800;
-  margin-bottom: 0.65rem;
-  line-height: 1.25;
-  color: var(--text);
-}
+/* ---------- About / contact ---------- */
+.about { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; align-items: start; }
+.about img { border-radius: 12px; border: 1px solid var(--line); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+.about-text p { color: var(--muted); max-width: 40em; margin-bottom: 16px; }
+.about-text p strong { color: var(--ink); font-weight: 600; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.contact-card { display: block; padding: 20px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
+.contact-card:hover { border-color: var(--accent); color: var(--ink); transform: translateY(-2px); }
+.contact-card small { display: block; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.contact-card span { display: block; margin-top: 6px; font-weight: 600; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 0.86rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 
-.card-desc {
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.8;
-  margin-bottom: 1.5rem;
-}
+/* ---------- Report dialog ---------- */
+dialog.report { width: min(1040px, 94vw); height: min(88vh, 1100px); padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgba(0,0,0,.35); }
+dialog.report::backdrop { background: rgba(8, 14, 11, .6); }
+.report-inner { display: flex; flex-direction: column; height: 100%; }
+.report-bar { display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 20px; border-bottom: 1px solid var(--line); }
+.report-bar strong { flex: 1; font-family: var(--font-display); font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.report-bar a { font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
+dialog.report iframe { flex: 1; width: 100%; border: 0; background: #fff; }
 
-/* Summary boxes */
-.report-summary {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 0.9rem;
-  margin: 0 0 1.75rem;
-}
-.summary-box {
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  padding: 1rem;
-  transition: border-color 0.2s;
-}
-.summary-box:hover { border-color: var(--blue); }
-.summary-num {
-  display: block;
-  font-family: var(--font-head);
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: var(--blue);
-  line-height: 1.1;
-}
-.summary-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--muted);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin-top: 0.4rem;
-}
-
-/* Findings */
-.findings {
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  padding: 1.1rem 1.4rem;
-  margin-bottom: 1.5rem;
-}
-.findings-title {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--blue);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 0.65rem;
-  font-weight: 600;
-}
-.findings ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-.findings li {
-  font-size: 0.85rem;
-  color: var(--muted);
-  display: flex;
-  gap: 0.55rem;
-  align-items: flex-start;
-}
-.findings li::before {
-  content: '→';
-  color: var(--blue);
-  font-family: var(--font-mono);
-  flex-shrink: 0;
-  margin-top: 0.05rem;
-  font-weight: 600;
-}
-
-/* Report steps */
-.report-step {
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
-  padding: 1.5rem;
-  margin-bottom: 1.25rem;
-}
-.step-label {
-  display: inline-flex;
-  background: rgba(0,150,92,0.10);
-  border: 1px solid rgba(0,150,92,0.30);
-  color: var(--green);
-  border-radius: 6px;
-  padding: 0.2rem 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 0.75rem;
-  font-weight: 600;
-}
-.report-step h4 {
-  font-family: var(--font-head);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 0.6rem;
-}
-.report-step p {
-  color: var(--muted);
-  font-size: 0.92rem;
-  line-height: 1.8;
-  margin-bottom: 1rem;
-}
-.report-img {
-  width: 100%;
-  max-height: 520px;
-  object-fit: contain;
-  background: #f8f9fa;
-  border-radius: 10px;
-  border: 1.5px solid var(--border);
-  display: block;
-}
-
-/* Data tables */
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.85rem;
-  margin-bottom: 1.5rem;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-.data-table th {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 600;
-  text-align: left;
-  padding: 0.65rem 1rem;
-  border-bottom: 1.5px solid var(--border);
-  background: var(--bg2);
-}
-.data-table td {
-  padding: 0.6rem 1rem;
-  color: var(--muted);
-  border-bottom: 1px solid var(--border);
-}
-.data-table tr:last-child td { border-bottom: none; }
-.data-table td:first-child { color: var(--text); font-weight: 500; }
-.data-table .highlight { color: var(--blue); font-family: var(--font-mono); font-weight: 600; }
-
-/* PDF viewer */
-.pdf-viewer {
-  width: 100%;
-  height: 680px;
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-  background: #fff;
-  margin: 1.5rem 0 1rem;
-  box-shadow: var(--shadow-sm);
-}
-.pdf-viewer iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-  display: block;
-}
-@media (max-width: 700px) {
-  .pdf-viewer { height: 480px; }
-}
-
-/* Card tags */
-.card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  padding-top: 1.25rem;
-  border-top: 1.5px solid var(--border);
-  margin-top: auto;
-}
-.tag {
-  background: var(--bg2);
-  border: 1.5px solid var(--border);
-  border-radius: 5px;
-  padding: 0.2rem 0.55rem;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--muted);
-  letter-spacing: 0.04em;
-}
-
-/* =========================================================
-   SKILLS
-   ========================================================= */
-#skills {
-  padding: 100px 0;
-  border-top: 1.5px solid var(--border);
-  background: var(--card);
-}
-.skills-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  margin-top: 3rem;
-}
-.skills-table-wrap { overflow-x: auto; border-radius: 14px; box-shadow: var(--shadow); }
-.skills-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.875rem;
-}
-.skills-table thead th {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 600;
-  text-align: left;
-  padding: 0.85rem 1rem;
-  border-bottom: 1.5px solid var(--border);
-  background: var(--bg2);
-}
-.skills-table tbody td {
-  padding: 0.8rem 1rem;
-  border-bottom: 1px solid var(--border);
-  vertical-align: middle;
-}
-.skills-table tbody tr:last-child td { border-bottom: none; }
-.skills-table tbody td:first-child { color: var(--text); font-weight: 600; }
-.skills-table tbody td:last-child { color: var(--muted); font-size: 0.8rem; }
-.level-before { color: var(--dim); font-family: var(--font-mono); }
-.level-after  { color: var(--green); font-family: var(--font-mono); font-weight: 700; }
-
-/* Competency bars */
-.competencies { display: flex; flex-direction: column; gap: 1.3rem; }
-.comp-item {}
-.comp-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; }
-.comp-name { font-size: 0.9rem; font-weight: 600; color: var(--text); }
-.comp-pct { font-family: var(--font-mono); font-size: 0.75rem; color: var(--blue); font-weight: 700; }
-.comp-bar { height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
-.comp-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--blue), var(--purple)); }
-
-/* =========================================================
-   OUTCOMES
-   ========================================================= */
-#outcomes {
-  padding: 100px 0;
-  border-top: 1.5px solid var(--border);
-}
-.outcomes-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5rem;
-  margin-top: 3rem;
-}
-.outcome-card {
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  border-radius: 16px;
-  padding: 1.5rem;
-  display: flex;
-  gap: 1rem;
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.2s, transform 0.2s;
-}
-.outcome-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
-.outcome-icon {
-  width: 46px; height: 46px;
-  border-radius: 12px;
-  background: rgba(21,101,216,0.08);
-  border: 1.5px solid rgba(21,101,216,0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  font-size: 1.3rem;
-}
-.outcome-title {
-  font-family: var(--font-head);
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 0.4rem;
-  color: var(--text);
-}
-.outcome-desc {
-  color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.75;
-}
-
-/* =========================================================
-   CONTACT
-   ========================================================= */
-#contact {
-  padding: 100px 0;
-  border-top: 1.5px solid var(--border);
-  background: var(--card);
-}
-.contact-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5rem;
-  align-items: center;
-}
-.contact-text h2 { margin-bottom: 1rem; }
-.contact-text p { color: var(--muted); margin-bottom: 2rem; line-height: 1.85; }
-.contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
-.contact-link {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  padding: 1rem 1.25rem;
-  text-decoration: none;
-  color: var(--text);
-  transition: all 0.2s;
-  box-shadow: var(--shadow-sm);
-}
-.contact-link:hover { border-color: var(--blue); transform: translateX(5px); box-shadow: var(--shadow); }
-.contact-link-icon {
-  width: 38px; height: 38px;
-  border-radius: 9px;
-  background: rgba(21,101,216,0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--blue);
-  font-size: 1.1rem;
-  flex-shrink: 0;
-  border: 1.5px solid rgba(21,101,216,0.15);
-}
-.contact-link-label { font-family: var(--font-mono); font-size: 0.63rem; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; }
-.contact-link-value { font-size: 0.9rem; color: var(--text); font-weight: 500; }
-
-/* PCB art */
-.pcb-art { position: relative; height: 300px; display: flex; align-items: center; justify-content: center; }
-
-/* =========================================================
-   FOOTER
-   ========================================================= */
-footer {
-  border-top: 1.5px solid var(--border);
-  padding: 2rem;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--dim);
-  position: relative;
-  z-index: 1;
-  background: var(--bg2);
-}
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
 @media (max-width: 900px) {
-  .hero-inner       { grid-template-columns: 1fr; }
-  .hero-profile     { display: none; }
-  .about-grid       { grid-template-columns: 1fr; }
-  .skills-grid      { grid-template-columns: 1fr; }
-  .contact-inner    { grid-template-columns: 1fr; }
-  .pcb-art          { display: none; }
+  .hero { padding-top: 44px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact:nth-child(3) { border-left: 0; }
+  .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .case-top, .case:nth-child(even) .case-top, #hv-driver .case-top { grid-template-columns: 1fr; padding: 22px; gap: 22px; }
+  .case:nth-child(even) .case-media { order: 0; }
+  details.more > summary { padding: 14px 22px; }
+  .more-body { padding: 22px; }
+  .about { grid-template-columns: 1fr; gap: 28px; }
+  .about img { max-width: 220px; }
+  section { padding: 56px 0; }
 }
-@media (max-width: 600px) {
-  nav { padding: 0 1rem; }
-  .container { padding: 0 1rem; }
-  #hero { padding: 90px 0 60px; }
-  .hero-name { font-size: 2.4rem; }
-  .card-body { padding: 1.5rem; }
-  .report-summary { grid-template-columns: 1fr 1fr; }
+@media (max-width: 480px) {
+  .wrap { padding: 0 16px; }
+  .fact { padding: 16px; }
+  .fact b { font-size: 1.6rem; }
+  .labs { grid-template-columns: 1fr; }
 }
-
-/* =========================================================
-   ANIMATIONS
-   ========================================================= */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
 }
-.fade-up {
-  opacity: 0;
-  animation: fadeUp 0.65s ease forwards;
+@media print {
+  .site-header, .btn-row, dialog { display: none !important; }
+  details.more > summary { display: none; }
 }
-.fade-up:nth-child(1) { animation-delay: 0.08s; }
-.fade-up:nth-child(2) { animation-delay: 0.16s; }
-.fade-up:nth-child(3) { animation-delay: 0.24s; }
-.fade-up:nth-child(4) { animation-delay: 0.32s; }
-.fade-up:nth-child(5) { animation-delay: 0.40s; }
-.fade-up:nth-child(6) { animation-delay: 0.48s; }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="#">
-    <span class="nav-logo-dot"></span>SM / PCB
-  </a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#outcomes">Outcomes</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="via" aria-hidden="true"></span>Sepideh Mohammadi</a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#boards">Boards</a>
+      <a href="#research">Research hardware</a>
+      <a href="#labs">Lab studies</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme" title="Light / dark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="container">
-    <div class="hero-inner">
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
       <div>
-        <div class="hero-badge fade-up">ECEN 5730 · PCB Design &amp; Manufacture</div>
-        <h1 class="hero-name fade-up">Sepideh<br/><span>Mohammadi</span></h1>
-        <p class="hero-title fade-up">PCB Designer &amp; Graduate Research assistant · CU Boulder</p>
-        <p class="hero-desc fade-up">
-          Designing boards from napkin sketch to working silicon: power delivery networks,
-          signal integrity, and embedded systems — documented across 4 boards and 8 labs.
+        <div class="eyebrow">PCB design · Signal and power integrity · Embedded</div>
+        <h1>Sepideh Mohammadi</h1>
+        <p class="hero-role">Hardware engineer and PhD student, CU Boulder</p>
+        <p class="hero-lead">
+          I design circuit boards, assemble them by hand, and prove on the oscilloscope that they work.
+          This portfolio covers four boards, six measurement studies, and a high-voltage DC-DC driver I am building for my research.
         </p>
-        <div class="hero-chips fade-up">
-          <span class="chip">Altium Designer</span>
-          <span class="chip">KiCad</span>
-          <span class="chip">ATMEGA328</span>
-          <span class="chip">Power Integrity</span>
-          <span class="chip">Signal Integrity</span>
-          <span class="chip">I²C / UART / SPI</span>
-          <span class="chip">555 Timer</span>
-          <span class="chip">Thevenin Analysis</span>
-        </div>
-        <div class="hero-links fade-up">
-          <a class="btn btn-primary" href="#projects">View Projects ↓</a>
-          <a class="btn btn-ghost" href="mailto:Sepideh.mohammadi@colorado.edu">Email Me</a>
-          <a class="btn btn-ghost" href="https://github.com/SseEpIdEh" target="_blank">GitHub →</a>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#boards">See the boards</a>
+          <a class="btn btn-ghost" href="mailto:Sepideh.mohammadi@colorado.edu">Email me</a>
+          <a class="btn btn-ghost" href="https://github.com/SseEpIdEh" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/sepideh-mohammadi20" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
+      <figure class="figure">
+        <img src="images/b4-assembled.jpg" alt="Round green circuit board with LEDs lit, powered from USB and a barrel jack" width="1100" height="1147"/>
+        <figcaption>Instrument Droid at bring-up: 4-layer board, ATmega328P, measures the output resistance of a power supply.</figcaption>
+      </figure>
+    </div>
 
-      <!-- Profile card -->
-      <div class="hero-profile">
-        <div class="profile-card fade-up">
-          <div class="profile-avatar">
-            <img src="https://sseepideh.github.io/PCB_Portfolio/images/sepideh20.jpg" alt="Sepideh Mohammadi" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"/>
+    <div class="facts">
+      <div class="fact"><b>4</b><span>boards designed, fabricated and hand-assembled</span></div>
+      <div class="fact"><b>6×</b><span>lower near-field emissions than a commercial Arduino Uno</span></div>
+      <div class="fact"><b>3.2×</b><span>faster edges from layout alone, same circuit and parts</span></div>
+      <div class="fact"><b>0</b><span>hard errors at bring-up across the boards</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= BOARDS ================= -->
+<section id="boards">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Boards</div>
+      <h2>Three boards, from schematic to scope trace</h2>
+      <p>Each board went through the full cycle: plan of record, schematic and layout in Altium Designer, fabrication at JLCPCB, hand assembly, bring-up, and a written report with measurements.</p>
+    </div>
+
+    <div class="cases">
+
+      <!-- ===== BOARD 4 ===== -->
+      <article class="case" id="board-4">
+        <div class="case-top">
+          <div class="case-media">
+            <figure class="figure">
+              <a href="images/b4-3d.jpg" target="_blank" rel="noopener"><img src="images/b4-3d.jpg" alt="3D render of the round Instrument Droid board, front side" loading="lazy" width="1000" height="1011"/></a>
+              <figcaption>3D view from Altium Designer. Sized at 3 × 3 in, the fab's low-cost tier.</figcaption>
+            </figure>
           </div>
-          <div class="profile-name">Sepideh Mohammadi</div>
-          <div class="profile-role">Graduate Research Assistant · Computer Science</div>
-          <div class="profile-stats">
-            <div class="stat-box">
-              <span class="stat-num">4</span>
-              <span class="stat-label">PCBs Built</span>
+          <div>
+            <div class="kicker"><span class="pill">Board 04 · Capstone</span><span>4-layer · Altium Designer</span></div>
+            <h3>Instrument Droid: a board that measures a supply's output resistance</h3>
+            <p class="case-sum">
+              Datasheets rarely state the Thevenin resistance of a power supply. This instrument measures it for any source up to 12 V.
+              An ATmega328P steps a MOSFET load through a 12-bit DAC, reads the sagging voltage with a 16-bit ADC, and shows the result on an OLED.
+            </p>
+            <dl class="metrics">
+              <div><dt>48.03 Ω</dt><dd>measured on a 50 Ω function generator</dd></div>
+              <div><dt>0</dt><dd>hard or soft errors at bring-up</dd></div>
+              <div><dt>5.14 A</dt><dd>inrush captured across the 0.5 Ω sense resistor</dd></div>
+            </dl>
+            <div class="btn-row">
+              <a class="btn btn-primary js-report" href="files/Instrument%20Droid.pdf" data-title="Board 4 report: Instrument Droid">Read the report</a>
+              <a class="btn btn-ghost" href="files/Instrument%20Droid.pdf" target="_blank" rel="noopener">Open PDF</a>
             </div>
-            <div class="stat-box">
-              <span class="stat-num">8</span>
-              <span class="stat-label">Labs Done</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-num">0</span>
-              <span class="stat-label">Hard Errors</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-num">∞</span>
-              <span class="stat-label">Curiosity</span>
-            </div>
+            <ul class="tags"><li>ATmega328P</li><li>ADS1115 ADC</li><li>MCP4725 DAC</li><li>MCP6002 op-amp</li><li>CH340G USB-UART</li><li>OLED</li><li>I²C</li></ul>
           </div>
         </div>
-      </div>
+        <details class="more">
+          <summary>Measurements, layout and lessons</summary>
+          <div class="more-body">
+            <div class="two wide-first">
+              <div>
+                <h4>Output resistance (Ω) against load current (mA)</h4>
+                <div class="chart">
+                  <svg viewBox="0 0 610 250" role="img" aria-label="Line chart of measured Thevenin resistance against load current for two supplies">
+                    <g class="grid">
+                      <line x1="44" y1="210" x2="480" y2="210"/><line x1="44" y1="161" x2="480" y2="161"/><line x1="44" y1="112" x2="480" y2="112"/><line x1="44" y1="63" x2="480" y2="63"/><line x1="44" y1="14" x2="480" y2="14"/>
+                    </g>
+                    <g class="axis">
+                      <text x="36" y="214" text-anchor="end">0</text><text x="36" y="165" text-anchor="end">0.5</text><text x="36" y="116" text-anchor="end">1.0</text><text x="36" y="67" text-anchor="end">1.5</text><text x="36" y="18" text-anchor="end">2.0</text>
+                      <text x="44" y="230" text-anchor="middle">0</text><text x="127.8" y="230" text-anchor="middle">50</text><text x="211.7" y="230" text-anchor="middle">100</text><text x="295.5" y="230" text-anchor="middle">150</text><text x="379.4" y="230" text-anchor="middle">200</text><text x="463.2" y="230" text-anchor="middle">250</text>
+                    </g>
+                    <polyline class="s1" points="64.8,180.6 86.0,187.9 107.5,175.5 128.8,164.9 150.5,160.1 171.9,159.9 194.8,156.8 214.3,155.2 235.5,130.8 257.1,130.2 278.5,128.1 299.6,127.2 320.8,127.0 342.6,126.9 364.3,125.8 385.9,126.5 407.5,125.7 428.7,126.3 450.2,126.5 471.8,126.4"/>
+                    <polyline class="s2" points="64.8,185.2 86.0,186.0 107.5,186.0 128.8,186.3 150.5,186.1 171.9,186.1 193.0,185.9 214.3,173.7 235.5,148.3 257.1,127.4 278.4,110.8 299.5,97.4 320.8,84.7 342.6,75.3 364.3,66.6 385.9,59.4 407.5,52.8 428.7,47.0 450.2,41.8 471.7,37.0"/>
+                    <circle class="d1" cx="471.8" cy="126.4" r="4"/><circle class="d2" cx="471.7" cy="37.0" r="4"/>
+                    <text class="l1" x="488" y="130.4">5 V wall adapter</text>
+                    <text class="l2" x="488" y="41.0">Arduino 3.3 V pin</text>
+                  </svg>
+                </div>
+                <p class="chart-cap">20-step load sweep logged by the board over serial. Neither supply is a fixed resistance: the 3.3 V pin holds 0.24 Ω up to about 90 mA, then climbs to 1.77 Ω at 255 mA.</p>
+              </div>
+              <div>
+                <h4>Results</h4>
+                <div class="table-wrap">
+                  <table class="data" style="min-width:300px">
+                    <thead><tr><th>Source under test</th><th>Measured R<sub>th</sub></th></tr></thead>
+                    <tbody>
+                      <tr><td>Function generator (50 Ω nominal)</td><td class="v">48.03 Ω</td></tr>
+                      <tr><td>5 V wall adapter, 255 mA load</td><td class="v">0.85 Ω</td></tr>
+                      <tr><td>Arduino 3.3 V pin, up to 89 mA</td><td class="v">0.24 Ω</td></tr>
+                      <tr><td>Arduino 3.3 V pin, 255 mA load</td><td class="v">1.77 Ω</td></tr>
+                      <tr><td>Scope cross-check, 150 mA load pulse</td><td class="v">1.0 Ω</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="gallery">
+              <figure class="figure"><a href="images/b4-layout.jpg" target="_blank" rel="noopener"><img src="images/b4-layout.jpg" alt="Altium layout of the round Instrument Droid board" loading="lazy"/></a><figcaption>Layout. Layers 2 and 3 are continuous return planes.</figcaption></figure>
+              <figure class="figure"><a href="images/b4-assembled.jpg" target="_blank" rel="noopener"><img src="images/b4-assembled.jpg" alt="Assembled Instrument Droid board powered on" loading="lazy"/></a><figcaption>Hand-assembled and powered. All indicator LEDs on.</figcaption></figure>
+              <figure class="figure"><a href="images/b4-rth-scope.jpg" target="_blank" rel="noopener"><img src="images/b4-rth-scope.jpg" alt="Oscilloscope capture of gate signal and supply voltage dipping under a load pulse" loading="lazy"/></a><figcaption>Load pulse (yellow, green) and the supply dipping under it (blue).</figcaption></figure>
+            </div>
+            <div class="two">
+              <div>
+                <h4>Design practices</h4>
+                <ul class="ticks">
+                  <li>Continuous return planes on layers 2 and 3, with stitching ground vias at every signal layer change.</li>
+                  <li>Decoupling capacitors next to each IC, and a ferrite filter on the noise-sensitive AVCC pin.</li>
+                  <li>20 mil power traces, 6 mil signal traces: the densest routing the fab allows at its lowest price.</li>
+                  <li>Labelled test points for the 5 V rail, I²C, UART and USB, plus indicator LEDs and isolation switches for debugging.</li>
+                  <li>Fewer unique parts in the BOM to simplify ordering and assembly.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>What I would change</h4>
+                <ul class="ticks warn">
+                  <li>Make a custom test-point footprint. The stock one is the main reason the board is as large as it is.</li>
+                  <li>Reorder the OLED header to GND, VCC, SCL, SDA. Most modules in stock use that order, and mine used VCC first.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- ===== BOARD 3 ===== -->
+      <article class="case" id="board-3">
+        <div class="case-top">
+          <div class="case-media">
+            <figure class="figure">
+              <a href="images/b3-assembled.jpg" target="_blank" rel="noopener"><img src="images/b3-assembled.jpg" alt="Bare and assembled Golden Arduino boards side by side" loading="lazy" width="1300" height="973"/></a>
+              <figcaption>Bare board from the fab (left) and after hand assembly (right).</figcaption>
+            </figure>
+          </div>
+          <div>
+            <div class="kicker"><span class="pill">Board 03</span><span>2-layer · Altium Designer</span></div>
+            <h3>Golden Arduino: an Uno-compatible board that is quieter than the original</h3>
+            <p class="case-sum">
+              An Arduino Uno clone built around the ATmega328P and a CH340G USB-UART bridge, laid out with a continuous ground plane and decoupling at every IC.
+              I then ran the same shield and firmware on my board and on a commercial Uno, and compared the noise.
+            </p>
+            <div class="cmp">
+              <div class="cmp-legend"><span><i class="sw-a"></i>Golden Arduino</span><span><i class="sw-b"></i>Commercial Uno</span></div>
+              <div class="cmp-row"><span class="cmp-label">Near-field emission, rising edge</span><div class="cmp-bars"><span class="bar" style="--w:16.5%">16.7 mV</span><span class="bar b" style="--w:100%">101 mV</span></div></div>
+              <div class="cmp-row"><span class="cmp-label">Near-field emission, falling edge</span><div class="cmp-bars"><span class="bar" style="--w:16.2%">27.3 mV</span><span class="bar b" style="--w:100%">169 mV</span></div></div>
+              <div class="cmp-row"><span class="cmp-label">On-die ground noise (quiet low)</span><div class="cmp-bars"><span class="bar" style="--w:50.4%">179 mV</span><span class="bar b" style="--w:100%">355 mV</span></div></div>
+              <div class="cmp-row"><span class="cmp-label">On-die supply noise (quiet high)</span><div class="cmp-bars"><span class="bar" style="--w:58.3%">315 mV</span><span class="bar b" style="--w:100%">540 mV</span></div></div>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary js-report" href="files/Board%203-Arduino-UNO.pdf" data-title="Board 3 report: Golden Arduino">Read the report</a>
+              <a class="btn btn-ghost" href="files/Board%203-Arduino-UNO.pdf" target="_blank" rel="noopener">Open PDF</a>
+            </div>
+            <ul class="tags"><li>ATmega328P</li><li>CH340G</li><li>AMS1117-3.3 LDO</li><li>ICSP bootloader</li><li>USB mini-B + TVS</li><li>UART · SPI · I²C</li></ul>
+          </div>
+        </div>
+        <details class="more">
+          <summary>Measurements, layout and lessons</summary>
+          <div class="more-body">
+            <div class="gallery">
+              <figure class="figure"><a href="images/b3-nfe-commercial.jpg" target="_blank" rel="noopener"><img src="images/b3-nfe-commercial.jpg" alt="Scope capture of near-field pickup under a commercial Arduino, 101 mV peak to peak" loading="lazy"/></a><figcaption>Commercial Uno, rising edge: 101 mV pickup on a shorted 10× probe.</figcaption></figure>
+              <figure class="figure"><a href="images/b3-nfe-golden.jpg" target="_blank" rel="noopener"><img src="images/b3-nfe-golden.jpg" alt="Scope capture of near-field pickup under the Golden Arduino, 16.7 mV peak to peak" loading="lazy"/></a><figcaption>Golden Arduino, same test: 16.7 mV.</figcaption></figure>
+              <figure class="figure"><a href="images/b3-layout.jpg" target="_blank" rel="noopener"><img src="images/b3-layout.jpg" alt="Altium layout of the Golden Arduino with a solid ground pour" loading="lazy"/></a><figcaption>Layout with a continuous ground return plane.</figcaption></figure>
+            </div>
+            <div class="two">
+              <div>
+                <h4>Bring-up results</h4>
+                <ul class="ticks">
+                  <li>Bootloaded over ICSP from a commercial Uno, then ran sketches uploaded from the Arduino IDE.</li>
+                  <li>5 V and 3.3 V rails, UART and USB D+/D− verified at labelled test points.</li>
+                  <li>Inrush current of 3.2 A measured across a 0.5 Ω sense resistor at power-up.</li>
+                  <li>Thevenin resistance of the 5 V header pin measured at 1 Ω with a switched 10 Ω load.</li>
+                  <li>Switching edges were also faster: 3.79 ns rise against 4.49 ns on the commercial board.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>What I would change</h4>
+                <ul class="ticks warn">
+                  <li>Feed the 3.3 V regulator from the 5 V/USB switch. I left that net out, so 3.3 V only works from the barrel jack.</li>
+                  <li>Add decoupling at the 5 V, 3.3 V and Vin header pins. With a load switching at the header, my on-board 5 V rail was noisier than the commercial board's (86 mV against 38 mV).</li>
+                  <li>Remove the two remaining cross-unders in the ground plane with better placement.</li>
+                  <li>Shrink the board.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- ===== BOARD 2 ===== -->
+      <article class="case" id="board-2">
+        <div class="case-top">
+          <div class="case-media">
+            <figure class="figure">
+              <a href="images/b2-assembled.jpg" target="_blank" rel="noopener"><img src="images/b2-assembled.jpg" alt="Assembled hex inverter test board with two inverter circuits and rows of test points" loading="lazy" width="1100" height="1067"/></a>
+              <figcaption>Good layout on the left, deliberately bad layout on the right. Same parts, same clock.</figcaption>
+            </figure>
+          </div>
+          <div>
+            <div class="kicker"><span class="pill">Board 02</span><span>2-layer · Altium Designer</span></div>
+            <h3>Hex inverter board: what layout alone does to switching noise</h3>
+            <p class="case-sum">
+              Two identical SN74AHC14 circuits share one board and one 555 clock. One has a continuous return plane and decoupling at the IC.
+              The other has no return plane and its capacitor placed far away. Two inverters on each IC are tied off so their outputs expose the on-die rails.
+            </p>
+            <div class="cmp">
+              <div class="cmp-legend"><span><i class="sw-a"></i>Good layout</span><span><i class="sw-b"></i>Bad layout</span></div>
+              <div class="cmp-row"><span class="cmp-label">Rise time</span><div class="cmp-bars"><span class="bar" style="--w:31.5%">1.76 ns</span><span class="bar b" style="--w:100%">5.58 ns</span></div></div>
+              <div class="cmp-row"><span class="cmp-label">Fall time</span><div class="cmp-bars"><span class="bar" style="--w:26.8%">2.64 ns</span><span class="bar b" style="--w:100%">9.86 ns</span></div></div>
+              <div class="cmp-row"><span class="cmp-label">Rail compression</span><div class="cmp-bars"><span class="bar" style="--w:49.6%">0.917 V</span><span class="bar b" style="--w:100%">1.85 V</span></div></div>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary js-report" href="files/board2-hex-inverter-report.pdf" data-title="Board 2 report: Hex inverter">Read the report</a>
+              <a class="btn btn-ghost" href="files/board2-hex-inverter-report.pdf" target="_blank" rel="noopener">Open PDF</a>
+            </div>
+            <ul class="tags"><li>SN74AHC14</li><li>NE555 clock</li><li>AMS1117 LDO</li><li>On-die rail probing</li><li>Return path</li><li>Decoupling</li></ul>
+          </div>
+        </div>
+        <details class="more">
+          <summary>Measurements, layout and lessons</summary>
+          <div class="more-body">
+            <div class="gallery">
+              <figure class="figure"><a href="images/b2-good-rise.jpg" target="_blank" rel="noopener"><img src="images/b2-good-rise.jpg" alt="Scope capture of the good layout rising edge, 1.76 ns" loading="lazy"/></a><figcaption>Good layout, rising edge: 1.76 ns, rails barely move.</figcaption></figure>
+              <figure class="figure"><a href="images/b2-bad-rise.jpg" target="_blank" rel="noopener"><img src="images/b2-bad-rise.jpg" alt="Scope capture of the bad layout rising edge, 5.58 ns with visible rail bounce" loading="lazy"/></a><figcaption>Bad layout, rising edge: 5.58 ns, with visible bounce on both rails.</figcaption></figure>
+              <figure class="figure"><a href="images/b2-layout.jpg" target="_blank" rel="noopener"><img src="images/b2-layout.jpg" alt="Altium layout showing a ground pour under the good circuit and none under the bad circuit" loading="lazy"/></a><figcaption>Layout. The black area has no return plane.</figcaption></figure>
+            </div>
+            <div class="two">
+              <div>
+                <h4>Measured comparison</h4>
+                <div class="table-wrap">
+                  <table class="data">
+                    <thead><tr><th>Measurement</th><th>Good layout</th><th>Bad layout</th></tr></thead>
+                    <tbody>
+                      <tr><td>Rise time</td><td class="v">1.76 ns</td><td class="v">5.58 ns</td></tr>
+                      <tr><td>Fall time</td><td class="v">2.64 ns</td><td class="v">9.86 ns</td></tr>
+                      <tr><td>Quiet high V<sub>p-p</sub></td><td class="v">690 mV</td><td class="v">1900 mV</td></tr>
+                      <tr><td>Rail compression</td><td class="v">0.917 V</td><td class="v">1.85 V</td></tr>
+                      <tr><td>Inverter output R<sub>th</sub></td><td class="v">≈ 66 Ω</td><td class="v">n/a</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h4>What it showed</h4>
+                <ul class="ticks">
+                  <li>Layout alone made edges about 3× faster and cut rail noise by half or more, with identical components.</li>
+                  <li>Where you probe matters: the on-die rail (through a tied-off inverter) shows noise the board-level rail hides.</li>
+                  <li>No hard or soft errors. Every test point and LED worked on first power-up.</li>
+                  <li>The 555 clock was designed for 500 Hz and measured 479 to 482 Hz.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
     </div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-text">
-        <div class="section-label">about me</div>
-        <h2 class="section-title">Engineer who builds<br/>things that work.</h2>
-        <p>
-          I am a Graduate research assistant in Computer Science at CU Boulder with a background in Electrical Engineering. My research focuses on microfluidic lab-on-a-chip systems, digital microfluidics,
-         embedded electronics, and hardware-software integration for biomedical applications.
-         I am interested in developing practical intelligent systems that combine hardware, software, and AI to solve real-world problems in biomedical engineering, and robotics.
-        </p>
-        <p>
-          This portfolio documents my journey through <strong>Practical PCB Design &amp; Manufacture
-          (ECEN 5730)</strong> — from first principles (Thevenin equivalents, loop inductance, decoupling
-          capacitor selection) through full-stack board design in Altium Designer, assembly, oscilloscope
-          bring-up, and formal reporting.
-        </p>
-        <p>
-          Every board I designed passed bring-up with <strong>zero hard errors</strong>. My Golden Arduino
-          (Board 3) achieved <strong>6× lower near-field emissions</strong> than a commercial Arduino Uno.
-        </p>
-      </div>
-      <div>
-        <div class="section-label">skills &amp; tools</div>
-        <h3 style="font-family:var(--font-head);font-size:1.3rem;font-weight:800;margin-bottom:1.5rem;color:var(--text);">
-          Current Proficiency
-        </h3>
-        <div class="tools-list">
-          <div class="tool-row">
-            <span class="tool-name">Altium Designer</span>
-            <div class="tool-bar"><div class="tool-fill" style="width:85%"></div></div>
-            <span class="tool-level">85%</span>
+<!-- ================= RESEARCH HARDWARE ================= -->
+<section id="research" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Research hardware</div>
+      <h2>A high-voltage DC-DC driver for DNA origami experiments</h2>
+      <p>My research needed a programmable electric field across a liquid chamber, to steer DNA origami structures with four platinum electrodes. The first converter I built worked on the bench and failed under load. This is how I diagnosed it and what I am designing to replace it.</p>
+    </div>
+
+    <article class="case" id="hv-driver">
+      <div class="case-top">
+        <div class="case-media">
+          <h4 style="margin-bottom:12px">Version 1: what went wrong</h4>
+          <div class="cmp" style="margin-top:0">
+            <div class="cmp-row"><span class="cmp-label">Output, no load</span><div class="cmp-bars"><span class="bar" style="--w:100%">203.2 V</span></div></div>
+            <div class="cmp-row"><span class="cmp-label">Output, chamber connected</span><div class="cmp-bars"><span class="bar b" style="--w:8.7%">17.6 V</span></div></div>
           </div>
-          <div class="tool-row">
-            <span class="tool-name">KiCad</span>
-            <div class="tool-bar"><div class="tool-fill" style="width:75%"></div></div>
-            <span class="tool-level">75%</span>
-          </div>
-          <div class="tool-row">
-            <span class="tool-name">Oscilloscope</span>
-            <div class="tool-bar"><div class="tool-fill" style="width:90%"></div></div>
-            <span class="tool-level">90%</span>
-          </div>
-          <div class="tool-row">
-            <span class="tool-name">Power Integrity</span>
-            <div class="tool-bar"><div class="tool-fill" style="width:80%"></div></div>
-            <span class="tool-level">80%</span>
-          </div>
-          <div class="tool-row">
-            <span class="tool-name">Signal Integrity</span>
-            <div class="tool-bar"><div class="tool-fill" style="width:78%"></div></div>
-            <span class="tool-level">78%</span>
-          </div>
-          <div class="tool-row">
-            <span class="tool-name">Arduino / Embedded C</span>
-            <div class="tool-bar"><div class="tool-fill" style="width:80%"></div></div>
-            <span class="tool-level">80%</span>
-          </div>
-          <div class="tool-row">
-            <span class="tool-name">DFM / Manufacturability</span>
-            <div class="tool-bar"><div class="tool-fill" style="width:82%"></div></div>
-            <span class="tool-level">82%</span>
-          </div>
+          <p class="cmp-note">Version 1 was a boost converter with a digital potentiometer in its feedback path, set from an Arduino and logged over serial with a Python script.</p>
+          <h4 style="margin:22px 0 10px">Root causes</h4>
+          <ul class="ticks warn">
+            <li>It ran from 5 V USB, so only about 1 to 1.5 W was available. The chamber behaves like a load of a few hundred ohms (estimated, not yet measured).</li>
+            <li>The switching MOSFET gate saw only 5 V of drive.</li>
+            <li>The output diode and the 250 V capacitors were under-rated for the target voltage.</li>
+            <li>The digital potentiometer gave a non-linear voltage setting.</li>
+          </ul>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="container">
-    <div class="projects-header">
-      <div class="section-label">labs &amp; boards</div>
-      <h2 class="section-title">All Projects</h2>
-      <p style="color:var(--muted);max-width:580px;margin-top:0.5rem;line-height:1.85;">
-        Four full PCB designs and eight hands-on labs — each building systematically
-        on the last, from breadboard prototyping to multi-layer professional boards.
-      </p>
-      <div class="filter-tabs" id="filterTabs">
-        <button class="tab-btn active" data-filter="all">All</button>
-        <button class="tab-btn" data-filter="lab">Labs</button>
-        <button class="tab-btn" data-filter="board">PCB Boards</button>
-        <button class="tab-btn" data-filter="sbb">SBB Experiments</button>
-      </div>
-    </div>
-
-    <div class="projects-grid" id="projectsGrid">
-
-      <!-- ===== LAB 02: 555 Timer ===== -->
-      <div class="project-card sbb" data-type="sbb">
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="card-num">LAB 02</span>
-            <span class="card-type sbb">Solderless Breadboard</span>
-          </div>
-          <h3 class="card-title">555 Timer Lab Report — NE555 vs TLC555</h3>
-          <p class="card-desc">
-            This lab compares the NE555 bipolar timer and the TLC555 CMOS timer in astable mode.
-            I built the circuit on a solderless breadboard, measured frequency, rise time, fall time,
-            and LED load current, and then selected the better timer for the PCB design.
+        <div>
+          <div class="kicker"><span class="pill wip">In design · schematic rev 0.2</span><span>KiCad</span></div>
+          <h3>Version 2: a transformer-based flyback with real protection</h3>
+          <p class="case-sum">
+            The redesign moves to a 24 V input and an LT3751 flyback with a 1:10 transformer, so the output can hold its voltage into the chamber.
+            Both the output voltage and the current limit are set by DACs. An eight-MOSFET bridge on the same board drives the four electrodes, with independent X and Y axes and polarity reversal.
           </p>
-
-          <div class="report-summary">
-            <div class="summary-box">
-              <span class="summary-num">≈463 Hz</span>
-              <span class="summary-label">NE555 measured frequency</span>
+          <dl class="metrics">
+            <div><dt>30–300 V</dt><dd>adjustable output (target)</dd></div>
+            <div><dt>100 mA</dt><dd>maximum load, adjustable limit (target)</dd></div>
+            <div><dt>≈ 100 µs</dt><dd>shortest pulse, plus continuous DC (target)</dd></div>
+          </dl>
+          <p class="cmp-note" style="margin-top:14px"><strong>Status:</strong> schematic rev 0.2 is checked against the LT3751 and transformer datasheets and passes ERC. The parts are placed on a 290 × 158 mm board with high-voltage clearance rules, but it is not routed. It has not been simulated, built or tested yet. The numbers above are design targets, not measurements.</p>
+        </div>
+      </div>
+      <details class="more" open>
+        <summary>Architecture and safety design</summary>
+        <div class="more-body">
+          <div class="lanes">
+            <div class="lane power">
+              <div class="lane-name">Power path</div>
+              <div class="blocks">
+                <div class="block"><b>24 V input</b><span>fuse, reverse diode, TVS</span></div>
+                <div class="block"><b>E-stop + lid switch</b><span>in series with the transformer supply</span></div>
+                <div class="block"><b>LT3751 flyback</b><span>1:10 transformer, 150 V FET</span></div>
+                <div class="block"><b>HV output</b><span>30–300 V, 10 µF 450 V</span></div>
+                <div class="block"><b>Electrode bridge</b><span>8 × 600 V N-MOSFET</span></div>
+                <div class="block"><b>Chamber</b><span>4 Pt electrodes, X and Y</span></div>
+              </div>
             </div>
-            <div class="summary-box">
-              <span class="summary-num">89 ns</span>
-              <span class="summary-label">NE555 rise time</span>
+            <div class="lane">
+              <div class="lane-name">Protection</div>
+              <div class="blocks">
+                <div class="block"><b>Overvoltage trip</b><span>comparator at about 332 V, TVS clamp</span></div>
+                <div class="block"><b>Current limit</b><span>slow loop to 100 mA, fast trip at 150 mA</span></div>
+                <div class="block"><b>Fault latch</b><span>stops the converter, disables gate signals</span></div>
+                <div class="block"><b>Active discharge</b><span>on by default, fires on E-stop</span></div>
+              </div>
             </div>
-            <div class="summary-box">
-              <span class="summary-num">14.8 ns</span>
-              <span class="summary-label">TLC555 rise time</span>
+            <div class="lane">
+              <div class="lane-name">Control</div>
+              <div class="blocks">
+                <div class="block"><b>Arduino Mega</b><span>enable, fault read, 8 gate signals</span></div>
+                <div class="block"><b>2 × MCP4725 DAC</b><span>voltage setpoint, current limit</span></div>
+                <div class="block"><b>Isolated gate drive</b><span>opto drivers, floating 15 V supplies</span></div>
+                <div class="block"><b>Monitoring</b><span>V<sub>out</sub> ÷ 100, 40 mV per mA</span></div>
+              </div>
             </div>
-            <div class="summary-box">
-              <span class="summary-num">NE555</span>
-              <span class="summary-label">selected for PCB design</span>
+          </div>
+          <div class="two">
+            <div>
+              <h4>Design decisions</h4>
+              <ul class="ticks">
+                <li>All eight bridge MOSFETs are N-channel, each high side with its own isolated supply and opto driver. A P-channel high side would have needed inverted drive and a part that is hard to source.</li>
+                <li>The two driver LEDs of each electrode are wired anti-parallel through one resistor, so the high and low switch of an electrode cannot turn on together, whatever the firmware does.</li>
+                <li>The logic supply is taken ahead of the E-stop, so the controller stays alive and can report a fault while the high-voltage side is dead.</li>
+                <li>The feedback divider doubles as a permanent bleeder. The active discharge path is on by default and is released only while the converter is allowed to run.</li>
+              </ul>
             </div>
-          </div>
-
-          <div class="report-step">
-            <div class="step-label">Step 01</div>
-            <h4>Understand the 555 Timer Circuit</h4>
-            <p>A 555 timer can generate a repeating square wave without an external trigger. The frequency and duty cycle are controlled by two resistors, RA and RB, and one timing capacitor. This makes the 555 timer useful for blinking LEDs, clock pulses, tone generation, and PWM-style timing.</p>
-            <img src="https://sseepideh.github.io/PCB_Portfolio/images/circuit-diagram.jpg" alt="555 timer circuit diagram" class="report-img">
-          </div>
-
-          <div class="report-step">
-            <div class="step-label">Step 02</div>
-            <h4>Build the Circuit on a Solderless Breadboard</h4>
-            <p>I placed the 555 timer circuit on a solderless breadboard and powered it with 5 VDC. The output was connected to the oscilloscope so I could measure frequency, duty cycle, rise time, fall time, and LED load current using different resistors.</p>
-            <img src="https://sseepideh.github.io/PCB_Portfolio/images/SBB55TIMER.jpg" alt="555 timer solderless breadboard setup" class="report-img">
-          </div>
-
-          <div class="report-step">
-            <div class="step-label">Step 03</div>
-            <h4>Measure the NE555 Timer</h4>
-            <p>For the NE555 timer, the measured frequency was about 463 Hz, close to the theoretical value of about 481 Hz for RA = 1 kΩ, RB = 1 kΩ, and C = 1 µF. The measured rise time was 89 ns, and the fall time was 33.8 ns. The NE555 also provided higher output current when driving the LED load.</p>
-            <img src="https://sseepideh.github.io/PCB_Portfolio/images/NE555.jpg" alt="NE555 oscilloscope measurement results" class="report-img">
-          </div>
-
-          <div class="report-step">
-            <div class="step-label">Step 04</div>
-            <h4>Measure the TLC555 Timer</h4>
-            <p>I repeated the same test with the TLC555 CMOS timer. The measured frequency was close to the NE555 result, but the TLC555 switched much faster. The measured rise time was about 14.8 ns, and the fall time was about 11.1 ns.</p>
-            <img src="https://sseepideh.github.io/PCB_Portfolio/images/TLC555.jpg" alt="TLC555 oscilloscope measurement results" class="report-img">
-          </div>
-
-          <div class="report-step">
-            <div class="step-label">Step 05</div>
-            <h4>Compare the Results</h4>
-            <p>Both timers produced nearly the same oscillation frequency, but their output behavior was different. The TLC555 had faster switching edges, while the NE555 provided stronger current drive for the LED load.</p>
-            <table class="data-table">
-              <thead><tr><th>Measurement</th><th>NE555</th><th>TLC555</th></tr></thead>
-              <tbody>
-                <tr><td>Rise time</td><td class="highlight">89 ns</td><td class="highlight">14.8 ns</td></tr>
-                <tr><td>Fall time</td><td class="highlight">33.8 ns</td><td class="highlight">11.1 ns</td></tr>
-                <tr><td>Frequency</td><td class="highlight">≈463 Hz</td><td class="highlight">≈485 Hz</td></tr>
-                <tr><td>LED current with 1 kΩ</td><td class="highlight">2.5 mA</td><td class="highlight">2.7 mA</td></tr>
-                <tr><td>LED current with 47 Ω</td><td class="highlight">76 mA</td><td class="highlight">61.7 mA</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="report-step">
-            <div class="step-label">Step 06</div>
-            <h4>Final Decision for PCB Design</h4>
-            <div class="findings">
-              <div class="findings-title">Why I selected the NE555</div>
-              <ul>
-                <li>The TLC555 is faster and produces sharper switching edges.</li>
-                <li>The NE555 provides stronger current drive, which is useful for driving LED loads.</li>
-                <li>The NE555 rise and fall times are still acceptable because the target frequency is only around 500 Hz.</li>
-                <li>For the PCB design, the NE555 was selected because it is more robust for this load-driving application.</li>
+            <div>
+              <h4>Still to do</h4>
+              <ul class="ticks warn">
+                <li>Simulate the converter over 30 to 300 V and 1 to 100 mA. The datasheet review already moved three resistor values to suit the low end of that range.</li>
+                <li>Confirm the footprints of the isolated supply modules and the DAC breakouts, and widen three pad gaps that are too small for 300 V.</li>
+                <li>Measure the chamber's real load, which the power rating depends on.</li>
+                <li>Route by hand with at least 2 mm, ideally 3 mm, around every high-voltage net, then have the layout reviewed.</li>
               </ul>
             </div>
           </div>
+        </div>
+      </details>
+    </article>
+  </div>
+</section>
 
-          <div class="card-tags">
-            <span class="tag">NE555</span><span class="tag">TLC555</span><span class="tag">Astable Mode</span>
-            <span class="tag">Oscilloscope</span><span class="tag">Breadboard</span><span class="tag">PCB Decision</span>
+<!-- ================= LAB STUDIES ================= -->
+<section id="labs">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Lab studies</div>
+      <h2>Six measurement studies behind the boards</h2>
+      <p>Before each board I tested the idea on a breadboard or a characterization fixture. These are the experiments that set the design rules I used.</p>
+    </div>
+
+    <div class="labs">
+
+      <!-- LAB 5 -->
+      <article class="lab">
+        <div class="lab-main">
+          <div class="kicker"><span class="pill">Lab 05</span><span>Power integrity</span></div>
+          <h3>How much does a decoupling capacitor help, and where?</h3>
+          <p class="sum">A slammer circuit pulls a fast current step from a 9 V rail. I measured the rail droop with no capacitor, then with 1 µF and 1000 µF placed next to the switching transistor.</p>
+          <div class="cmp">
+            <div class="cmp-row"><span class="cmp-label">No decoupling</span><div class="cmp-bars"><span class="bar b" style="--w:100%">1.811 V</span></div></div>
+            <div class="cmp-row"><span class="cmp-label">1 µF, near</span><div class="cmp-bars"><span class="bar" style="--w:35.3%">640 mV</span></div></div>
+            <div class="cmp-row"><span class="cmp-label">1000 µF, near</span><div class="cmp-bars"><span class="bar" style="--w:13.6%">246 mV</span></div></div>
+          </div>
+          <p class="cmp-note">Rail droop on the fast edge. Source Thevenin resistance estimated at 2.06 Ω.</p>
+          <div class="btn-row">
+            <a class="btn btn-ghost js-report" href="files/lab5-pdn-slammer-report.pdf" data-title="Lab 5: PDN and slammer circuit">Read the report</a>
           </div>
         </div>
-      </div>
-
-
-      <!-- ===== LAB 05: PDN and Slammer ===== -->
-      <div class="project-card lab" data-type="lab">
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="card-num">LAB 05</span>
-            <span class="card-type lab">SBB Experiment</span>
-          </div>
-          <h3 class="card-title">PDN and Slammer Circuit — Full Lab Report</h3>
-          <p class="card-desc">
-            This lab studies how sudden current switching affects a 9 V power rail using a slammer circuit.
-            I built the circuit on a solderless breadboard, measured voltage droop during slow and fast switching edges,
-            and compared how 1 µF and 1000 µF decoupling capacitors reduce power rail noise when placed near or far
-            from the switching transistor.
-          </p>
-
-          <div class="report-summary">
-            <div class="summary-box">
-              <span class="summary-num">1.811 V</span>
-              <span class="summary-label">fast-edge drop without decoupling</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">640 mV</span>
-              <span class="summary-label">fast-edge drop with 1 µF near</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">246 mV</span>
-              <span class="summary-label">fast-edge drop with 1000 µF near</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">2.06 Ω</span>
-              <span class="summary-label">estimated Thevenin resistance</span>
-            </div>
-          </div>
-
-          <div class="findings">
-            <div class="findings-title">Main Results</div>
-            <ul>
+        <details class="more">
+          <summary>Findings</summary>
+          <div class="more-body">
+            <ul class="ticks">
               <li>Fast switching caused a much larger voltage drop than slow switching.</li>
-              <li>Without decoupling, the fast-edge voltage drop reached about 1.811 V.</li>
-              <li>A 1 µF capacitor reduced the drop but was not enough to fully stabilize the rail.</li>
+              <li>A 1 µF capacitor reduced the drop but could not fully stabilize the rail.</li>
               <li>A 1000 µF capacitor placed near the transistor gave the strongest improvement.</li>
-              <li>Capacitor placement close to the switching device reduced loop inductance and improved performance.</li>
+              <li>Placing the capacitor close to the switching device reduced loop inductance and improved the result.</li>
             </ul>
+            <ul class="tags"><li>TIP41C</li><li>MCP601</li><li>Loop inductance</li><li>Thevenin model</li></ul>
           </div>
+        </details>
+      </article>
 
-          <div class="pdf-viewer">
-            <iframe src="https://sseepideh.github.io/PCB_Portfolio/files/lab5-pdn-slammer-report.pdf" title="Lab 5 PDN and Slammer Circuit full report"></iframe>
+      <!-- LAB 15 -->
+      <article class="lab">
+        <div class="lab-main">
+          <div class="kicker"><span class="pill">Lab 15</span><span>Signal integrity</span></div>
+          <h3>Return path against capacitor placement</h3>
+          <p class="sum">Three versions of the same hex inverter circuit: good layout, good layout with the capacitor moved far away, and bad layout. Which matters more for rail collapse?</p>
+          <div class="cmp">
+            <div class="cmp-row"><span class="cmp-label">Good layout</span><div class="cmp-bars"><span class="bar" style="--w:26.6%">274 mV</span></div></div>
+            <div class="cmp-row"><span class="cmp-label">Good, cap far</span><div class="cmp-bars"><span class="bar b" style="--w:68.8%">709 mV</span></div></div>
+            <div class="cmp-row"><span class="cmp-label">Bad layout</span><div class="cmp-bars"><span class="bar b" style="--w:100%">1031 mV</span></div></div>
           </div>
-          <div style="margin-bottom:1rem;">
-            <a class="btn btn-orange" href="https://sseepideh.github.io/PCB_Portfolio/files/lab5-pdn-slammer-report.pdf" target="_blank">Open Lab 5 Full PDF →</a>
-          </div>
-
-          <div class="card-tags">
-            <span class="tag">PDN</span><span class="tag">Slammer Circuit</span><span class="tag">TIP41C</span>
-            <span class="tag">MCP601</span><span class="tag">Decoupling</span><span class="tag">Loop Inductance</span><span class="tag">Power Integrity</span>
+          <p class="cmp-note">Rail collapse on the rising edge.</p>
+          <div class="btn-row">
+            <a class="btn btn-ghost js-report" href="files/Data%20collected%20from%20a%20Hex%20inverter%20high%20speed%20digital%20circuit.pdf" data-title="Lab 15: Hex inverter switching noise">Read the report</a>
           </div>
         </div>
-      </div>
-
-
-      <!-- ===== LAB 15: Hex Inverter Layout Analysis ===== -->
-      <div class="project-card lab" data-type="lab">
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="card-num">LAB 15</span>
-            <span class="card-type lab">Analysis</span>
-          </div>
-          <h3 class="card-title">Hex Inverter High-Speed Digital Circuit — Switching Noise Report</h3>
-          <p class="card-desc">
-            This lab compares switching noise, edge speed, and rail stability for three layout cases:
-            good layout, good layout with the decoupling capacitor far away, and bad layout. The goal
-            is to show how return path quality and capacitor placement affect high-speed digital behavior.
-          </p>
-
-          <div class="report-summary">
-            <div class="summary-box">
-              <span class="summary-num">2.25 ns</span>
-              <span class="summary-label">good layout rise time</span>
+        <details class="more">
+          <summary>Findings and data</summary>
+          <div class="more-body">
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th>Layout</th><th>Rise</th><th>Fall</th><th>Rail collapse</th></tr></thead>
+                <tbody>
+                  <tr><td>Good</td><td class="v">2.25 ns</td><td class="v">1.89 ns</td><td class="v">274 / 181 mV</td></tr>
+                  <tr><td>Good, cap far</td><td class="v">3.78 ns</td><td class="v">2.47 ns</td><td class="v">709 / 829 mV</td></tr>
+                  <tr><td>Bad</td><td class="v">4.86 ns</td><td class="v">3.92 ns</td><td class="v">1031 / 2763 mV</td></tr>
+                </tbody>
+              </table>
             </div>
-            <div class="summary-box">
-              <span class="summary-num">4.86 ns</span>
-              <span class="summary-label">bad layout rise time</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">274 mV</span>
-              <span class="summary-label">good rail collapse</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">1031 mV</span>
-              <span class="summary-label">bad rail collapse</span>
-            </div>
-          </div>
-
-          <div class="findings">
-            <div class="findings-title">Main Results</div>
-            <ul>
+            <ul class="ticks">
               <li>Good layout produced the fastest and cleanest transitions.</li>
-              <li>Bad layout showed slower edges and larger rail noise due to poor return paths.</li>
-              <li>Moving the capacitor far away also degraded performance, even with a solid return plane.</li>
-              <li>The experiment confirms that close decoupling and continuous ground planes are critical for SI and PI.</li>
+              <li>Moving the capacitor away degraded performance even with a solid return plane.</li>
+              <li>Close decoupling and a continuous ground plane are both needed for signal and power integrity.</li>
             </ul>
           </div>
+        </details>
+      </article>
 
-          <table class="data-table">
-            <thead><tr><th>Layout</th><th>Rise Time</th><th>Fall Time</th><th>Rail Collapse</th></tr></thead>
-            <tbody>
-              <tr><td>Good Layout</td><td class="highlight">2.25 ns</td><td class="highlight">1.89 ns</td><td class="highlight">274 mV / 181 mV</td></tr>
-              <tr><td>Bad Layout</td><td class="highlight">4.86 ns</td><td class="highlight">3.92 ns</td><td class="highlight">1031 mV / 2763 mV</td></tr>
-              <tr><td>Good, Cap Far</td><td class="highlight">3.78 ns</td><td class="highlight">2.47 ns</td><td class="highlight">709 mV / 829 mV</td></tr>
-            </tbody>
-          </table>
-
-          <div class="pdf-viewer">
-            <iframe src="https://sseepideh.github.io/PCB_Portfolio/files/Data%20collected%20from%20a%20Hex%20inverter%20high%20speed%20digital%20circuit.pdf" title="Lab 15 Hex Inverter high-speed digital circuit report"></iframe>
-          </div>
-          <div style="margin-bottom:1rem;">
-            <a class="btn btn-orange" href="https://sseepideh.github.io/PCB_Portfolio/files/Data%20collected%20from%20a%20Hex%20inverter%20high%20speed%20digital%20circuit.pdf" target="_blank">Open Lab 15 Full PDF →</a>
-          </div>
-
-          <div class="card-tags">
-            <span class="tag">High-Speed Digital</span><span class="tag">Hex Inverter</span><span class="tag">Return Path</span>
-            <span class="tag">Decoupling</span><span class="tag">Rail Collapse</span><span class="tag">Signal Integrity</span>
+      <!-- LAB 16 -->
+      <article class="lab">
+        <div class="lab-main">
+          <div class="kicker"><span class="pill">Lab 16</span><span>Analog sensing</span></div>
+          <h3>Differential against single-ended measurement</h3>
+          <p class="sum">A TMP36 temperature sensor read by a 16-bit ADS1115 over I²C, first single-ended and then differentially, while I injected current into the ground return.</p>
+          <dl class="metrics">
+            <div><dt>93 mV</dt><dd>error on the single-ended reading with ground noise</dd></div>
+            <div><dt>31.25 µV</dt><dd>ADC resolution at ±1.024 V range</dd></div>
+          </dl>
+          <div class="btn-row">
+            <a class="btn btn-ghost js-report" href="files/Differential%20and%20Single-ended%20signals.pdf" data-title="Lab 16: Differential and single-ended signals">Read the report</a>
           </div>
         </div>
-      </div>
-
-
-      <!-- ===== BOARD 02: Hex Inverter PCB ===== -->
-      <div class="project-card board" data-type="board">
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="card-num">BOARD 02</span>
-            <span class="card-type board">PCB Design</span>
+        <details class="more">
+          <summary>Findings</summary>
+          <div class="more-body">
+            <ul class="ticks">
+              <li>With no injected ground noise, both methods read about 0.734 V.</li>
+              <li>With ground-current injection, the single-ended reading shifted because it used the local ground as its reference.</li>
+              <li>The differential measurement rejected the common-mode shift and stayed stable.</li>
+            </ul>
+            <ul class="tags"><li>TMP36</li><li>ADS1115</li><li>I²C</li><li>Common-mode rejection</li></ul>
           </div>
-          <h3 class="card-title">Hex Inverter Board — Good vs Bad Layout Report</h3>
-          <p class="card-desc">
-            This report demonstrates how PCB layout decisions affect switching noise and power delivery network behavior.
-            The board compares two identical hex inverter circuits: one with good layout practices and one with poor layout
-            practices. The good layout uses close decoupling and a continuous return plane, while the bad layout uses longer
-            return paths and far decoupling.
-          </p>
+        </details>
+      </article>
 
-          <div class="report-summary">
-            <div class="summary-box">
-              <span class="summary-num">1.76 ns</span>
-              <span class="summary-label">good layout rise time</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">5.58 ns</span>
-              <span class="summary-label">bad layout rise time</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">0.917 V</span>
-              <span class="summary-label">good rail compression</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">1.85 V</span>
-              <span class="summary-label">bad rail compression</span>
-            </div>
+      <!-- LAB 18 -->
+      <article class="lab">
+        <div class="lab-main">
+          <div class="kicker"><span class="pill">Lab 18</span><span>Power analysis</span></div>
+          <h3>Measuring inrush and steady-state current</h3>
+          <p class="sum">A 1 Ω sense resistor and the oscilloscope's math channel turn a voltage difference into a current trace, for a 555 circuit at power-up and while running.</p>
+          <dl class="metrics">
+            <div><dt>≈ 1 A</dt><dd>inrush peak while the capacitors charge</dd></div>
+            <div><dt>≈ 3.5 mA</dt><dd>steady-state supply current</dd></div>
+          </dl>
+          <div class="btn-row">
+            <a class="btn btn-ghost js-report" href="files/Measuring%20Inrush%20Current%20and%20Steady-State%20Current.pdf" data-title="Lab 18: Inrush and steady-state current">Read the report</a>
           </div>
-
-          <div class="findings">
-            <div class="findings-title">Main Results</div>
-            <ul>
-              <li>The good layout showed faster switching edges and lower power rail disturbance.</li>
-              <li>The bad layout had slower transitions because of poor return paths and far decoupling.</li>
-              <li>Good layout rise time was about 1.76 ns, while bad layout rise time was about 5.58 ns.</li>
-              <li>Good layout fall time was about 2.64 ns, while bad layout fall time was about 9.86 ns.</li>
-              <li>The experiment confirmed that close decoupling and a continuous ground return plane improve SI and PI.</li>
+        </div>
+        <details class="more">
+          <summary>Findings</summary>
+          <div class="more-body">
+            <ul class="ticks">
+              <li>The 555 output measured as a square wave at about 360 Hz.</li>
+              <li>The steady-state drop across the 1 Ω resistor was about 35 mV, which is 3.5 mA.</li>
+              <li>At power-up, capacitor charging produced a short current spike near 1 A, almost 300 times the running current.</li>
             </ul>
           </div>
+        </details>
+      </article>
 
-          <table class="data-table">
-            <thead><tr><th>Measurement</th><th>Good Layout</th><th>Bad Layout</th></tr></thead>
-            <tbody>
-              <tr><td>Rise time</td><td class="highlight">1.76 ns</td><td class="highlight">5.58 ns</td></tr>
-              <tr><td>Fall time</td><td class="highlight">2.64 ns</td><td class="highlight">9.86 ns</td></tr>
-              <tr><td>Quiet High Vp-p</td><td class="highlight">690 mV</td><td class="highlight">1900 mV</td></tr>
-              <tr><td>Rail compression</td><td class="highlight">0.917 V</td><td class="highlight">1.85 V</td></tr>
-              <tr><td>Output Thevenin resistance</td><td class="highlight">≈66 Ω</td><td class="highlight">—</td></tr>
-            </tbody>
-          </table>
-
-          <div class="pdf-viewer">
-            <iframe src="https://sseepideh.github.io/PCB_Portfolio/files/board2-hex-inverter-report.pdf" title="Board 2 Hex Inverter full report"></iframe>
-          </div>
-          <div style="margin-bottom:1rem;">
-            <a class="btn btn-primary" href="https://sseepideh.github.io/PCB_Portfolio/files/board2-hex-inverter-report.pdf" target="_blank">Open Board 2 Full PDF →</a>
-          </div>
-
-          <div class="card-tags">
-            <span class="tag">Hex Inverter</span><span class="tag">SN74AHC14DR</span><span class="tag">NE555</span>
-            <span class="tag">Good Layout</span><span class="tag">Bad Layout</span><span class="tag">Ground Plane</span>
-            <span class="tag">Decoupling</span><span class="tag">Switching Noise</span>
+      <!-- LAB 21/22 -->
+      <article class="lab">
+        <div class="lab-main">
+          <div class="kicker"><span class="pill">Labs 21–22</span><span>Instrumentation</span></div>
+          <h3>VRM characterizer on a breadboard</h3>
+          <p class="sum">The proof of concept for Instrument Droid. A DAC, op-amp and MOSFET form a programmable current sink, and an ADC reads the loaded and unloaded voltage to compute Thevenin resistance.</p>
+          <dl class="metrics">
+            <div><dt>48–52 Ω</dt><dd>function generator (50 Ω nominal)</dd></div>
+            <div><dt>1.34–1.39 Ω</dt><dd>Arduino regulator output</dd></div>
+          </dl>
+          <div class="btn-row">
+            <a class="btn btn-ghost js-report" href="files/VRM%20Characterizer%20%28Instrument%20Droid%29.pdf" data-title="Labs 21–22: VRM characterizer">Read the report</a>
           </div>
         </div>
-      </div>
-
-
-      <!-- ===== LAB 16: Differential Signals ===== -->
-      <div class="project-card lab" data-type="lab">
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="card-num">LAB 16</span>
-            <span class="card-type lab">Signal Integrity</span>
-          </div>
-          <h3 class="card-title">Differential vs Single-Ended Signals — Ground Noise Study</h3>
-          <p class="card-desc">
-            This lab studies how ground noise affects analog measurements. I used a TMP36 temperature sensor,
-            ADS1115 16-bit ADC, Arduino Uno, and I²C communication to compare single-ended and differential
-            measurements under normal and noisy ground conditions.
-          </p>
-
-          <div class="report-summary">
-            <div class="summary-box">
-              <span class="summary-num">ADS1115</span>
-              <span class="summary-label">16-bit ADC</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">±1.024 V</span>
-              <span class="summary-label">ADC range</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">31.25 µV</span>
-              <span class="summary-label">LSB size</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">93 mV</span>
-              <span class="summary-label">single-ended noise</span>
-            </div>
-          </div>
-
-          <div class="findings">
-            <div class="findings-title">Main Results</div>
-            <ul>
-              <li>With no injected ground noise, both single-ended and differential measurements read about 0.734 V.</li>
-              <li>With ground-current injection, the single-ended reading shifted because it used the local ground reference.</li>
-              <li>The differential measurement rejected the common-mode ground shift and stayed stable.</li>
-              <li>This shows why differential measurement is more robust for noisy analog sensing.</li>
+        <details class="more">
+          <summary>Findings</summary>
+          <div class="more-body">
+            <ul class="ticks">
+              <li>The circuit measured Thevenin voltage and resistance by sweeping the load current.</li>
+              <li>The function generator reading settled at 48 to 52 Ω at higher currents.</li>
+              <li>The Arduino regulator stayed nearly flat at 1.34 to 1.39 Ω across the range.</li>
+              <li>This validated the measurement method before I committed it to the Instrument Droid PCB.</li>
             </ul>
+            <ul class="tags"><li>MCP4725</li><li>ADS1115</li><li>MOSFET load</li><li>Arduino</li></ul>
           </div>
+        </details>
+      </article>
 
-          <div class="pdf-viewer">
-            <iframe src="https://sseepideh.github.io/PCB_Portfolio/files/Differential%20and%20Single-ended%20signals.pdf" title="Lab 16 Differential and Single-ended signals report"></iframe>
+      <!-- LAB 2 -->
+      <article class="lab">
+        <div class="lab-main">
+          <div class="kicker"><span class="pill">Lab 02</span><span>Component selection</span></div>
+          <h3>NE555 or TLC555 for the clock?</h3>
+          <p class="sum">Both timers built in astable mode on a breadboard and measured for frequency, edge speed and LED drive current, to pick one for the Board 2 clock.</p>
+          <div class="cmp">
+            <div class="cmp-legend"><span><i class="sw-a"></i>NE555</span><span><i class="sw-b"></i>TLC555</span></div>
+            <div class="cmp-row"><span class="cmp-label">Rise time</span><div class="cmp-bars"><span class="bar" style="--w:100%">89 ns</span><span class="bar b" style="--w:16.6%">14.8 ns</span></div></div>
+            <div class="cmp-row"><span class="cmp-label">LED current, 47 Ω</span><div class="cmp-bars"><span class="bar" style="--w:100%">76 mA</span><span class="bar b" style="--w:81.2%">61.7 mA</span></div></div>
           </div>
-          <div style="margin-bottom:1rem;">
-            <a class="btn btn-orange" href="https://sseepideh.github.io/PCB_Portfolio/files/Differential%20and%20Single-ended%20signals.pdf" target="_blank">Open Lab 16 Full PDF →</a>
-          </div>
-
-          <div class="card-tags">
-            <span class="tag">Differential Signal</span><span class="tag">Single-Ended</span><span class="tag">TMP36</span>
-            <span class="tag">ADS1115</span><span class="tag">I²C</span><span class="tag">Ground Noise</span>
-          </div>
+          <p class="cmp-note">I chose the NE555: slower, but it drives the LED load harder, and 89 ns is fast enough for a 500 Hz clock.</p>
         </div>
-      </div>
-
-
-      <!-- ===== LAB 18: Inrush Current ===== -->
-      <div class="project-card lab" data-type="lab">
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="card-num">LAB 18</span>
-            <span class="card-type lab">Power Analysis</span>
-          </div>
-          <h3 class="card-title">Measuring Inrush Current and Steady-State Current</h3>
-          <p class="card-desc">
-            This lab measures steady-state and inrush current in a 555 timer circuit. I used a 1 Ω sense resistor
-            and oscilloscope math mode to measure the voltage across the resistor and convert it to current.
-          </p>
-
-          <div class="report-summary">
-            <div class="summary-box">
-              <span class="summary-num">1 Ω</span>
-              <span class="summary-label">sense resistor</span>
+        <details class="more">
+          <summary>Method and measurements</summary>
+          <div class="more-body">
+            <div class="step">
+              <h4>1. The circuit</h4>
+              <p>In astable mode a 555 generates a square wave with no external trigger. Two resistors, R<sub>A</sub> and R<sub>B</sub>, and one capacitor set the frequency and duty cycle.</p>
+              <figure class="figure"><a href="images/circuit-diagram.jpg" target="_blank" rel="noopener"><img src="images/circuit-diagram.jpg" alt="555 timer astable circuit diagram" loading="lazy"/></a></figure>
             </div>
-            <div class="summary-box">
-              <span class="summary-num">≈360 Hz</span>
-              <span class="summary-label">555 output frequency</span>
+            <div class="step">
+              <h4>2. Breadboard build</h4>
+              <p>Powered from 5 V DC, with the output on the oscilloscope to measure frequency, duty cycle, edge times and LED current with different resistors.</p>
+              <figure class="figure"><a href="images/SBB55TIMER.jpg" target="_blank" rel="noopener"><img src="images/SBB55TIMER.jpg" alt="555 timer circuit on a solderless breadboard" loading="lazy"/></a></figure>
             </div>
-            <div class="summary-box">
-              <span class="summary-num">≈3.5 mA</span>
-              <span class="summary-label">steady-state current</span>
+            <div class="step">
+              <h4>3. NE555</h4>
+              <p>Measured about 463 Hz against a calculated 481 Hz for R<sub>A</sub> = R<sub>B</sub> = 1 kΩ and C = 1 µF. Rise time 89 ns, fall time 33.8 ns.</p>
+              <figure class="figure"><a href="images/NE555.jpg" target="_blank" rel="noopener"><img src="images/NE555.jpg" alt="NE555 oscilloscope measurements" loading="lazy"/></a></figure>
             </div>
-            <div class="summary-box">
-              <span class="summary-num">≈1 A</span>
-              <span class="summary-label">inrush peak</span>
+            <div class="step">
+              <h4>4. TLC555</h4>
+              <p>Nearly the same frequency, much faster edges: about 14.8 ns rise and 11.1 ns fall.</p>
+              <figure class="figure"><a href="images/TLC555.jpg" target="_blank" rel="noopener"><img src="images/TLC555.jpg" alt="TLC555 oscilloscope measurements" loading="lazy"/></a></figure>
             </div>
-          </div>
-
-          <div class="findings">
-            <div class="findings-title">Main Results</div>
-            <ul>
-              <li>The 555 timer output was measured as a square wave at approximately 360 Hz.</li>
-              <li>The steady-state voltage across the 1 Ω sense resistor was about 35 mV, corresponding to about 3.5 mA.</li>
-              <li>During power-up, the capacitor charging transient produced a short inrush current spike.</li>
-              <li>The experiment demonstrates how current can be measured safely using a sense resistor and oscilloscope math.</li>
-            </ul>
-          </div>
-
-          <div class="pdf-viewer">
-            <iframe src="https://sseepideh.github.io/PCB_Portfolio/files/Measuring%20Inrush%20Current%20and%20Steady-State%20Current.pdf" title="Lab 18 Measuring Inrush Current and Steady-State Current report"></iframe>
-          </div>
-          <div style="margin-bottom:1rem;">
-            <a class="btn btn-orange" href="https://sseepideh.github.io/PCB_Portfolio/files/Measuring%20Inrush%20Current%20and%20Steady-State%20Current.pdf" target="_blank">Open Lab 18 Full PDF →</a>
-          </div>
-
-          <div class="card-tags">
-            <span class="tag">Inrush Current</span><span class="tag">Steady-State Current</span><span class="tag">Sense Resistor</span>
-            <span class="tag">Oscilloscope Math</span><span class="tag">555 Timer</span>
-          </div>
-        </div>
-      </div>
-
-
-      <!-- ===== BOARD 03: Golden Arduino ===== -->
-      <div class="project-card board" data-type="board">
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="card-num">BOARD 03</span>
-            <span class="card-type board">PCB Design</span>
-          </div>
-          <h3 class="card-title">Golden Arduino — Custom Arduino Uno Board Report</h3>
-          <p class="card-desc">
-            This board is a custom Arduino Uno-style design built with ATMEGA328, CH340G USB-to-UART,
-            a 3.3 V LDO, USB mini-B, ICSP bootloading, ferrite filtering, crystals, status LEDs, and
-            test points for validating power, USB, I²C, UART, and SPI signals.
-          </p>
-
-          <div class="report-summary">
-            <div class="summary-box">
-              <span class="summary-num">ATMEGA328</span>
-              <span class="summary-label">main MCU</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">CH340G</span>
-              <span class="summary-label">USB-UART</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">16 MHz</span>
-              <span class="summary-label">MCU crystal</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">ICSP</span>
-              <span class="summary-label">bootloaded successfully</span>
+            <div class="table-wrap">
+              <table class="data" style="min-width:300px">
+                <thead><tr><th>Measurement</th><th>NE555</th><th>TLC555</th></tr></thead>
+                <tbody>
+                  <tr><td>Frequency</td><td class="v">≈ 463 Hz</td><td class="v">≈ 485 Hz</td></tr>
+                  <tr><td>Rise time</td><td class="v">89 ns</td><td class="v">14.8 ns</td></tr>
+                  <tr><td>Fall time</td><td class="v">33.8 ns</td><td class="v">11.1 ns</td></tr>
+                  <tr><td>LED current, 1 kΩ</td><td class="v">2.5 mA</td><td class="v">2.7 mA</td></tr>
+                  <tr><td>LED current, 47 Ω</td><td class="v">76 mA</td><td class="v">61.7 mA</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
+        </details>
+      </article>
 
-          <div class="findings">
-            <div class="findings-title">Main Results</div>
-            <ul>
-              <li>The ATMEGA328 was successfully bootloaded using the ICSP header.</li>
-              <li>The board includes USB, power, reset, crystal, and test-point features similar to an Arduino Uno.</li>
-              <li>The design supports bring-up and signal validation through labeled test points.</li>
-              <li>The project demonstrates a full PCB design workflow from schematic to functioning embedded board.</li>
-            </ul>
-          </div>
-
-          <div class="pdf-viewer">
-            <iframe src="https://sseepideh.github.io/PCB_Portfolio/files/Board%203-Arduino-UNO.pdf" title="Board 3 Arduino UNO report"></iframe>
-          </div>
-          <div style="margin-bottom:1rem;">
-            <a class="btn btn-primary" href="https://sseepideh.github.io/PCB_Portfolio/files/Board%203-Arduino-UNO.pdf" target="_blank">Open Board 3 Full PDF →</a>
-          </div>
-
-          <div class="card-tags">
-            <span class="tag">Golden Arduino</span><span class="tag">ATMEGA328</span><span class="tag">CH340G</span>
-            <span class="tag">ICSP</span><span class="tag">USB-UART</span><span class="tag">Embedded PCB</span>
-          </div>
-        </div>
-      </div>
-
-
-      <!-- ===== LAB 21/22: VRM Characterizer Breadboard ===== -->
-      <div class="project-card sbb" data-type="sbb">
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="card-num">LAB 21 &amp; 22</span>
-            <span class="card-type sbb">VRM Characterizer</span>
-          </div>
-          <h3 class="card-title">VRM Characterizer — Breadboard Instrument Report</h3>
-          <p class="card-desc">
-            This lab builds a breadboard version of the VRM Characterizer. The circuit applies a controlled load current,
-            measures open-circuit and loaded voltage, and computes the Thevenin resistance of voltage sources using
-            Arduino, DAC, ADC, op-amp, MOSFET, and a sense resistor.
-          </p>
-
-          <div class="report-summary">
-            <div class="summary-box">
-              <span class="summary-num">MCP4725</span>
-              <span class="summary-label">DAC output control</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">ADS1115</span>
-              <span class="summary-label">ADC measurement</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">48–52 Ω</span>
-              <span class="summary-label">function generator Rth</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">1.34–1.39 Ω</span>
-              <span class="summary-label">Arduino VRM Rth</span>
-            </div>
-          </div>
-
-          <div class="findings">
-            <div class="findings-title">Main Results</div>
-            <ul>
-              <li>The circuit measured Thevenin voltage and resistance by sweeping load current.</li>
-              <li>The function generator stabilized around 48–52 Ω at higher current values.</li>
-              <li>The Arduino VRM stayed nearly flat around 1.34–1.39 Ω over the measured current range.</li>
-              <li>The lab validated the core measurement concept before building the final Instrument Droid PCB.</li>
-            </ul>
-          </div>
-
-          <div class="pdf-viewer">
-            <iframe src="https://sseepideh.github.io/PCB_Portfolio/files/VRM%20Characterizer%20%28Instrument%20Droid%29.pdf" title="VRM Characterizer Instrument Droid breadboard report"></iframe>
-          </div>
-          <div style="margin-bottom:1rem;">
-            <a class="btn btn-ghost" href="https://sseepideh.github.io/PCB_Portfolio/files/VRM%20Characterizer%20%28Instrument%20Droid%29.pdf" target="_blank">Open VRM Characterizer Full PDF →</a>
-          </div>
-
-          <div class="card-tags">
-            <span class="tag">VRM</span><span class="tag">Thevenin Resistance</span><span class="tag">MCP4725</span>
-            <span class="tag">ADS1115</span><span class="tag">MOSFET Load</span><span class="tag">Arduino</span>
-          </div>
-        </div>
-      </div>
-
-
-      <!-- ===== BOARD 04: Instrument Droid ===== -->
-      <div class="project-card board" data-type="board">
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="card-num">BOARD 04</span>
-            <span class="card-type board">PCB Design · Capstone</span>
-          </div>
-          <h3 class="card-title">Instrument Droid — Automatic Rth Measurement PCB Report</h3>
-          <p class="card-desc">
-            Instrument Droid is a custom PCB designed to automatically measure the Thevenin resistance of a voltage
-            supply up to 12 V. The board integrates ATMEGA328 control, DAC/ADC measurement, op-amp buffering,
-            MOSFET loading, OLED display, smart LEDs, buzzer, USB interface, and test points for validation.
-          </p>
-
-          <div class="report-summary">
-            <div class="summary-box">
-              <span class="summary-num">4-layer</span>
-              <span class="summary-label">instrument PCB</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">12 V</span>
-              <span class="summary-label">max supply under test</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">OLED</span>
-              <span class="summary-label">Rth display</span>
-            </div>
-            <div class="summary-box">
-              <span class="summary-num">ATMEGA328</span>
-              <span class="summary-label">control MCU</span>
-            </div>
-          </div>
-
-          <div class="findings">
-            <div class="findings-title">Main Results</div>
-            <ul>
-              <li>The board was designed to measure Rthevenin automatically for voltage supplies up to 12 V.</li>
-              <li>The design combines DAC current control, ADC voltage sensing, op-amp buffering, and MOSFET loading.</li>
-              <li>The ATMEGA328 was bootloaded and the board was validated through test points and scope measurements.</li>
-              <li>The circular PCB served as the capstone design for the PCB design and manufacture course.</li>
-            </ul>
-          </div>
-
-          <div class="pdf-viewer">
-            <iframe src="https://sseepideh.github.io/PCB_Portfolio/files/Instrument%20Droid.pdf" title="Board 4 Instrument Droid full report"></iframe>
-          </div>
-          <div style="margin-bottom:1rem;">
-            <a class="btn btn-primary" href="https://sseepideh.github.io/PCB_Portfolio/files/Instrument%20Droid.pdf" target="_blank">Open Instrument Droid Full PDF →</a>
-          </div>
-
-          <div class="card-tags">
-            <span class="tag">Instrument Droid</span><span class="tag">Rth Measurement</span><span class="tag">ATMEGA328</span>
-            <span class="tag">ADC/DAC</span><span class="tag">OLED</span><span class="tag">4-Layer PCB</span><span class="tag">Capstone PCB</span>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- /projects-grid -->
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="container">
-    <div class="section-label">before → after</div>
-    <h2 class="section-title">Skills Growth</h2>
-    <p style="color:var(--muted);margin-top:0.5rem;margin-bottom:3rem;max-width:520px;line-height:1.85;">
-      Measured on a 1–5 scale at the start and end of ECEN 5730. Evidence links to project deliverables.
-    </p>
-
-    <div class="skills-grid">
-      <div class="skills-table-wrap">
-        <table class="skills-table">
-          <thead>
-            <tr><th>Skill</th><th>Before</th><th>After</th><th>Evidence</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>KiCad PCB Design</td><td><span class="level-before">2/5</span></td><td><span class="level-after">4/5</span></td><td>Schematic → Layout workflow</td></tr>
-            <tr><td>Altium Designer</td><td><span class="level-before">1/5</span></td><td><span class="level-after">4/5</span></td><td>Board 2–4 full designs</td></tr>
-            <tr><td>DFM / DRC / Gerbers</td><td><span class="level-before">1/5</span></td><td><span class="level-after">5/5</span></td><td>All boards ordered from JLC</td></tr>
-            <tr><td>Signal Integrity</td><td><span class="level-before">1/5</span></td><td><span class="level-after">4/5</span></td><td>Good/bad layout Lab 15</td></tr>
-            <tr><td>Power Integrity</td><td><span class="level-before">1/5</span></td><td><span class="level-after">4/5</span></td><td>Lab 5 decoupling study</td></tr>
-            <tr><td>Oscilloscope / Probing</td><td><span class="level-before">2/5</span></td><td><span class="level-after">5/5</span></td><td>Inrush, NFE, quiet-node</td></tr>
-            <tr><td>Embedded / Arduino C</td><td><span class="level-before">2/5</span></td><td><span class="level-after">4/5</span></td><td>Board 4 firmware, I²C driver</td></tr>
-            <tr><td>Thevenin / PDN Analysis</td><td><span class="level-before">1/5</span></td><td><span class="level-after">5/5</span></td><td>Lab 5, Board 3 &amp; 4</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div>
-        <h3 style="font-family:var(--font-head);font-size:1.3rem;font-weight:800;margin-bottom:1.5rem;color:var(--text);">
-          Core Competencies
-        </h3>
-        <div class="competencies">
-          <div class="comp-item">
-            <div class="comp-header">
-              <span class="comp-name">Power Delivery Network (PDN) Design</span>
-              <span class="comp-pct">92%</span>
-            </div>
-            <div class="comp-bar"><div class="comp-fill" style="width:92%"></div></div>
-          </div>
-          <div class="comp-item">
-            <div class="comp-header">
-              <span class="comp-name">Signal Integrity &amp; Return Paths</span>
-              <span class="comp-pct">88%</span>
-            </div>
-            <div class="comp-bar"><div class="comp-fill" style="width:88%"></div></div>
-          </div>
-          <div class="comp-item">
-            <div class="comp-header">
-              <span class="comp-name">Schematic Capture &amp; BOM</span>
-              <span class="comp-pct">90%</span>
-            </div>
-            <div class="comp-bar"><div class="comp-fill" style="width:90%"></div></div>
-          </div>
-          <div class="comp-item">
-            <div class="comp-header">
-              <span class="comp-name">PCB Layout &amp; Design Rules</span>
-              <span class="comp-pct">85%</span>
-            </div>
-            <div class="comp-bar"><div class="comp-fill" style="width:85%"></div></div>
-          </div>
-          <div class="comp-item">
-            <div class="comp-header">
-              <span class="comp-name">Board Bring-Up &amp; Debug</span>
-              <span class="comp-pct">95%</span>
-            </div>
-            <div class="comp-bar"><div class="comp-fill" style="width:95%"></div></div>
-          </div>
-          <div class="comp-item">
-            <div class="comp-header">
-              <span class="comp-name">Embedded Firmware (Arduino)</span>
-              <span class="comp-pct">82%</span>
-            </div>
-            <div class="comp-bar"><div class="comp-fill" style="width:82%"></div></div>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- OUTCOMES -->
-<section id="outcomes">
-  <div class="container">
-    <div class="section-label">course outcomes</div>
-    <h2 class="section-title">Learning Outcomes</h2>
-    <div class="outcomes-grid">
-      <div class="outcome-card">
-        <div class="outcome-icon">🔌</div>
-        <div class="outcome-body">
-          <div class="outcome-title">Concept → Working Board</div>
-          <div class="outcome-desc">From napkin sketch through schematic, layout, Gerbers, and assembly — all 4 boards built and functioning.</div>
-        </div>
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Skills</div>
+      <h2>What I can do, and where I did it</h2>
+    </div>
+
+    <div class="skill-grid">
+      <div class="skill">
+        <h3>PCB design</h3>
+        <ul>
+          <li>Altium Designer<small>Boards 2, 3 and 4, schematic through Gerbers</small></li>
+          <li>KiCad<small>High-voltage driver schematic and placement</small></li>
+          <li>2-layer and 4-layer stackups<small>Return planes, stitching vias</small></li>
+          <li>DFM, DRC and fabrication files<small>All boards ordered from JLCPCB</small></li>
+          <li>Hand assembly<small>1206 passives, SOIC, VSSOP and TQFP parts</small></li>
+        </ul>
       </div>
-      <div class="outcome-card">
-        <div class="outcome-icon">⚡</div>
-        <div class="outcome-body">
-          <div class="outcome-title">SI / PI Engineering</div>
-          <div class="outcome-desc">Quantified loop inductance, decoupling capacitor sizing (C = I·dt/dv), and Thevenin resistance of real power supplies.</div>
-        </div>
+      <div class="skill">
+        <h3>Signal and power integrity</h3>
+        <ul>
+          <li>Return-path design<small>Board 2 and Lab 15 comparisons</small></li>
+          <li>Decoupling selection and placement<small>Lab 5, verified on every board</small></li>
+          <li>PDN and Thevenin analysis<small>Lab 5, Boards 3 and 4</small></li>
+          <li>Switching-noise measurement<small>On-die quiet-high and quiet-low probing</small></li>
+          <li>Near-field emissions<small>Golden Arduino against a commercial Uno</small></li>
+        </ul>
       </div>
-      <div class="outcome-card">
-        <div class="outcome-icon">📐</div>
-        <div class="outcome-body">
-          <div class="outcome-title">Trade-off Analysis</div>
-          <div class="outcome-desc">Documented good vs bad layout impact: up to 6× lower emissions, 5× less noise, 3× faster transitions.</div>
-        </div>
+      <div class="skill">
+        <h3>Test and bring-up</h3>
+        <ul>
+          <li>Oscilloscope<small>10× probing, math channels, cursors, triggering</small></li>
+          <li>Current measurement<small>Sense resistors, inrush up to 5.14 A</small></li>
+          <li>Bus validation<small>I²C, UART, SPI and USB at test points</small></li>
+          <li>Design for debug<small>Test points, indicator LEDs, isolation switches</small></li>
+          <li>Written reports<small>Scope captures, calculations, data tables</small></li>
+        </ul>
       </div>
-      <div class="outcome-card">
-        <div class="outcome-icon">🔬</div>
-        <div class="outcome-body">
-          <div class="outcome-title">Oscilloscope Proficiency</div>
-          <div class="outcome-desc">Measured inrush current (up to 5.14 A), near-field emissions, quiet-low/high on-die noise, I²C timing, and Rth sweeps.</div>
-        </div>
-      </div>
-      <div class="outcome-card">
-        <div class="outcome-icon">🛡️</div>
-        <div class="outcome-body">
-          <div class="outcome-title">Zero Hard Errors</div>
-          <div class="outcome-desc">Every board passed bring-up. Board 4 had zero hard or soft errors. Board 3's only issue was a routing omission with an easy workaround.</div>
-        </div>
-      </div>
-      <div class="outcome-card">
-        <div class="outcome-icon">📡</div>
-        <div class="outcome-body">
-          <div class="outcome-title">Communication</div>
-          <div class="outcome-desc">Full written reports for each board and lab: scope screenshots, calculations, data tables, and design-practice rationale.</div>
-        </div>
+      <div class="skill">
+        <h3>Embedded and software</h3>
+        <ul>
+          <li>ATmega328P and Arduino C<small>Instrument Droid firmware</small></li>
+          <li>I²C peripherals<small>ADS1115 ADC, MCP4725 DAC, OLED</small></li>
+          <li>ICSP bootloading<small>Boards 3 and 4</small></li>
+          <li>Python data logging<small>Serial capture and live plotting</small></li>
+          <li>Power electronics<small>Boost and flyback converter design</small></li>
+        </ul>
       </div>
     </div>
+
+    <div class="sub-head">
+      <h3>Growth during ECEN 5730</h3>
+      <p>Self-assessment on a 1 to 5 scale at the start and end of Practical PCB Design and Manufacture at CU Boulder, with the work that backs each rating.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Skill</th><th>Before → after</th><th>Evidence</th></tr></thead>
+        <tbody>
+          <tr><td>KiCad PCB design</td><td class="v"><span class="pips" style="--b:2;--a:4"></span>2 → 4</td><td>Schematic to layout workflow</td></tr>
+          <tr><td>Altium Designer</td><td class="v"><span class="pips" style="--b:1;--a:4"></span>1 → 4</td><td>Boards 2 to 4, full designs</td></tr>
+          <tr><td>DFM, DRC, Gerbers</td><td class="v"><span class="pips" style="--b:1;--a:5"></span>1 → 5</td><td>All boards ordered from JLCPCB</td></tr>
+          <tr><td>Signal integrity</td><td class="v"><span class="pips" style="--b:1;--a:4"></span>1 → 4</td><td>Good and bad layout, Lab 15</td></tr>
+          <tr><td>Power integrity</td><td class="v"><span class="pips" style="--b:1;--a:4"></span>1 → 4</td><td>Decoupling study, Lab 5</td></tr>
+          <tr><td>Oscilloscope and probing</td><td class="v"><span class="pips" style="--b:2;--a:5"></span>2 → 5</td><td>Inrush, near-field, quiet-node measurements</td></tr>
+          <tr><td>Embedded and Arduino C</td><td class="v"><span class="pips" style="--b:2;--a:4"></span>2 → 4</td><td>Board 4 firmware, I²C drivers</td></tr>
+          <tr><td>Thevenin and PDN analysis</td><td class="v"><span class="pips" style="--b:1;--a:5"></span>1 → 5</td><td>Lab 5, Boards 3 and 4</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-head">
+      <h3>What the course work demonstrates</h3>
+    </div>
+    <ul class="outcomes">
+      <li><b>Concept to working board</b><span>From napkin sketch through schematic, layout, Gerbers and assembly. All four boards built and functioning.</span></li>
+      <li><b>Signal and power integrity</b><span>Quantified loop inductance, decoupling capacitor sizing (C = I·dt/dV) and the Thevenin resistance of real supplies.</span></li>
+      <li><b>Trade-off analysis</b><span>Measured the cost of layout choices: up to 6× lower emissions, 5× less noise and 3× faster transitions.</span></li>
+      <li><b>Bench measurement</b><span>Inrush current up to 5.14 A, near-field emissions, on-die rail noise, I²C timing and output-resistance sweeps.</span></li>
+      <li><b>First-pass success</b><span>Every board passed bring-up. Board 4 had no hard or soft errors. Board 3's one issue was a missing net with a simple workaround.</span></li>
+      <li><b>Communication</b><span>A full written report for each board and lab, with scope captures, calculations, data tables and design rationale.</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-inner">
-      <div class="contact-text">
-        <div class="section-label">get in touch</div>
-        <h2 class="section-title">Let's connect.</h2>
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">About</div>
+      <h2>Hardware for biology, built to be measured</h2>
+    </div>
+    <div class="about">
+      <img src="images/sepideh20.jpg" alt="Portrait of Sepideh Mohammadi" loading="lazy" width="960" height="1280"/>
+      <div class="about-text">
         <p>
+          I am a <strong>PhD student in Computer Science at CU Boulder</strong> and a graduate research assistant, with a background in electrical engineering.
+          My research is on microfluidic lab-on-a-chip systems and digital microfluidics: the embedded electronics that move droplets, and the software that decides where they go.
         </p>
-        <div class="contact-links">
-          <a class="contact-link" href="mailto:Sepideh.mohammadi@colorado.edu">
-            <div class="contact-link-icon">✉</div>
-            <div class="contact-link-info">
-              <div class="contact-link-label">Email</div>
-              <div class="contact-link-value">Sepideh.mohammadi@colorado.edu</div>
-            </div>
-          </a>
-          <a class="contact-link" href="https://github.com/SseEpIdEh" target="_blank">
-            <div class="contact-link-icon">⌥</div>
-            <div class="contact-link-info">
-              <div class="contact-link-label">GitHub</div>
-              <div class="contact-link-value">github.com/SseEpIdEh</div>
-            </div>
-          </a>
-          <a class="contact-link" href="https://www.linkedin.com/in/sepideh-mohammadi20" target="_blank">
-            <div class="contact-link-icon" style="color:var(--blue);">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </div>
-            <div class="contact-link-info">
-              <div class="contact-link-label">LinkedIn</div>
-              <div class="contact-link-value">linkedin.com/in/sepideh-mohammadi</div>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- PCB artwork -->
-      <div class="pcb-art">
-        <svg width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="40" y="40" width="220" height="220" rx="12" stroke="#d8e2f5" stroke-width="2"/>
-          <path d="M80 80 H150 V120 H220" stroke="#1565d8" stroke-width="1.5" opacity="0.5"/>
-          <path d="M80 150 H110 V200 H180 V220" stroke="#1565d8" stroke-width="1.5" opacity="0.4"/>
-          <path d="M220 80 V140 H180 V200" stroke="#00965c" stroke-width="1.5" opacity="0.5"/>
-          <path d="M80 220 H130 V180 H160 V150 H220 V120" stroke="#e8520a" stroke-width="1.5" opacity="0.4"/>
-          <circle cx="150" cy="120" r="5" stroke="#1565d8" stroke-width="1.5" fill="#eaeffe" opacity="0.9"/>
-          <circle cx="110" cy="200" r="5" stroke="#1565d8" stroke-width="1.5" fill="#eaeffe" opacity="0.9"/>
-          <circle cx="180" cy="200" r="5" stroke="#00965c" stroke-width="1.5" fill="#eaeffe" opacity="0.9"/>
-          <circle cx="160" cy="150" r="5" stroke="#e8520a" stroke-width="1.5" fill="#eaeffe" opacity="0.9"/>
-          <rect x="120" y="120" width="60" height="60" rx="4" stroke="#d8e2f5" stroke-width="2" fill="#f4f7ff"/>
-          <rect x="124" y="124" width="52" height="52" rx="2" stroke="#b8ccf0" stroke-width="1"/>
-          <text x="150" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#46607a">IC</text>
-          <rect x="60" y="76" width="12" height="8" rx="1" fill="#dde6fc"/>
-          <rect x="60" y="92" width="12" height="8" rx="1" fill="#dde6fc"/>
-          <rect x="60" y="108" width="12" height="8" rx="1" fill="#dde6fc"/>
-          <rect x="228" y="76" width="12" height="8" rx="1" fill="#dde6fc"/>
-          <rect x="228" y="92" width="12" height="8" rx="1" fill="#dde6fc"/>
-          <rect x="228" y="216" width="12" height="8" rx="1" fill="#dde6fc"/>
-          <circle cx="60" cy="60" r="6" stroke="#d8e2f5" stroke-width="2" fill="none"/>
-          <circle cx="240" cy="60" r="6" stroke="#d8e2f5" stroke-width="2" fill="none"/>
-          <circle cx="60" cy="240" r="6" stroke="#d8e2f5" stroke-width="2" fill="none"/>
-          <circle cx="240" cy="240" r="6" stroke="#d8e2f5" stroke-width="2" fill="none"/>
-          <text x="150" y="264" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#b8ccf0" letter-spacing="3">ECEN5730 · SM</text>
-        </svg>
+        <p>
+          I like problems where hardware, software and AI have to work together on something physical, especially in biomedical engineering and robotics.
+          That is why I care about the unglamorous parts of board design: return paths, decoupling, test points, and a bring-up plan written before the board is ordered.
+        </p>
+        <p>
+          The boards and labs here come from <strong>Practical PCB Design and Manufacture (ECEN 5730)</strong>. The high-voltage driver comes from my research.
+          My current work on a browser-based controller for PCB-based digital microfluidics is on
+          <a href="https://github.com/SseEpIdEh/dropbot-ewod-controller" target="_blank" rel="noopener">GitHub</a>.
+        </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Contact</div>
+      <h2>Get in touch</h2>
+      <p>I am open to hardware, embedded and research engineering roles and internships.</p>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:Sepideh.mohammadi@colorado.edu"><small>Email</small><span>Sepideh.mohammadi@colorado.edu</span></a>
+      <a class="contact-card" href="https://www.linkedin.com/in/sepideh-mohammadi20" target="_blank" rel="noopener"><small>LinkedIn</small><span>linkedin.com/in/sepideh-mohammadi20</span></a>
+      <a class="contact-card" href="https://github.com/SseEpIdEh" target="_blank" rel="noopener"><small>GitHub</small><span>github.com/SseEpIdEh</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
 <footer>
-  © 2025 Sepideh Mohammadi · ECEN 5730 — Practical PCB Design &amp; Manufacture · CU Boulder
+  <div class="wrap">
+    <span>© 2026 Sepideh Mohammadi</span>
+    <span>University of Colorado Boulder</span>
+  </div>
 </footer>
 
+<dialog class="report" id="reportDialog" aria-labelledby="reportTitle">
+  <div class="report-inner">
+    <div class="report-bar">
+      <strong id="reportTitle">Report</strong>
+      <a id="reportOpen" href="#" target="_blank" rel="noopener">Open in new tab</a>
+      <button class="icon-btn" id="reportClose" type="button" aria-label="Close report">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <iframe id="reportFrame" title="Report PDF"></iframe>
+  </div>
+</dialog>
+
 <script>
-// ── Filter tabs ──────────────────────────────────────────
-const tabs = document.querySelectorAll('.tab-btn');
-const cards = document.querySelectorAll('#projectsGrid .project-card');
+(function () {
+  var root = document.documentElement;
 
-tabs.forEach(btn => {
-  btn.addEventListener('click', () => {
-    tabs.forEach(t => t.classList.remove('active'));
-    btn.classList.add('active');
-    const filter = btn.dataset.filter;
-    cards.forEach(card => {
-      const show = filter === 'all' || card.dataset.type === filter;
-      card.style.display = show ? '' : 'none';
-    });
+  // Theme: follow the system unless the visitor picks one.
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var current = root.getAttribute('data-theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
   });
-});
 
+  // Mobile menu
+  var nav = document.getElementById('nav'), menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  });
 
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a');
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(s => {
-    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  // Report viewer: load the PDF only when asked. Small screens open the PDF directly.
+  var dlg = document.getElementById('reportDialog'), frame = document.getElementById('reportFrame');
+  var titleEl = document.getElementById('reportTitle'), openEl = document.getElementById('reportOpen');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a.js-report') : null;
+    if (!a || !dlg.showModal || window.innerWidth < 760) return;
+    e.preventDefault();
+    titleEl.textContent = a.getAttribute('data-title') || 'Report';
+    openEl.href = a.href;
+    frame.src = a.href;
+    dlg.showModal();
   });
-  navLinks.forEach(a => {
-    const isActive = a.getAttribute('href') === '#' + current;
-    a.style.color = isActive ? 'var(--blue)' : '';
-    a.style.fontWeight = isActive ? '700' : '';
-  });
-});
+  document.getElementById('reportClose').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { frame.removeAttribute('src'); });
+
+  // Highlight the current section in the nav
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = links.map(function (l) { return document.querySelector(l.getAttribute('href')); });
+  function mark() {
+    var y = window.scrollY + 120, current = -1;
+    sections.forEach(function (s, i) { if (s && s.offsetTop <= y) current = i; });
+    links.forEach(function (l, i) { if (i === current) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
+})();
 </script>
 </body>
 </html>
